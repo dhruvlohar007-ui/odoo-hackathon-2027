@@ -423,8 +423,8 @@ class PmAppointment(models.Model):
                 continue
 
             if not rec.is_emergency:
-                local_start = fields.Datetime.context_timestamp(rec, rec.start_datetime)
-                local_end = fields.Datetime.context_timestamp(rec, rec.end_datetime)
+                local_start = fields.Datetime.context_timestamp(rec.with_context(tz=rec.env.user.tz or 'Asia/Kolkata'), rec.start_datetime)
+                local_end = fields.Datetime.context_timestamp(rec.with_context(tz=rec.env.user.tz or 'Asia/Kolkata'), rec.end_datetime)
                 if local_start.hour < 9 or local_end.hour > 20 or (local_end.hour == 20 and local_end.minute > 0):
                     raise ValidationError(
                         'Appointments must be within clinic hours (9:00 AM to 8:00 PM). '

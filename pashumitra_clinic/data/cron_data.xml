@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_pm_appointment_reminders" model="ir.cron">
+        <field name="name">PashuMitra: Send Day-Before Appointment Reminders</field>
+        <field name="model_id" ref="model_pm_appointment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_appointment_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_pm_vaccination_alerts" model="ir.cron">
+        <field name="name">PashuMitra: Check Vaccination Due/Overdue Alerts</field>
+        <field name="model_id" ref="model_pm_vaccination"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_vaccination_alerts()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

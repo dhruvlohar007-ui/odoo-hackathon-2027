@@ -34,7 +34,7 @@
                     <span style="opacity:0.85;">Open Daily: 9:00 AM &#8211; 8:00 PM IST &#183; Emergency Walk-Ins Welcome</span>
                 </div>
                 <div>
-                    <a href="tel:+917940002027">+91 79 4000 2027</a> &#183;
+                    <a href="tel:+917940001234">+91 79 4000 1234</a> &#183;
                     <a href="/pashumitra/book">Book Online</a> &#183;
                     <a href="/odoo">Staff Login</a><br/>
                     <span style="opacity:0.75;font-size:0.82rem;">&#169; 2027 Team PashuMitra &#183; Powered by Odoo 20</span>
@@ -198,7 +198,7 @@
                         <div class="row align-items-center g-4">
                             <div class="col-lg-7">
                                 <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-3 fw-semibold">
-                                    <i class="fa fa-map-marker pm-text-primary me-1"/>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-1" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                     <t t-out="clinic['city']"/>, <t t-out="clinic['state']"/>
                                 </span>
                                 <h1 class="display-4 fw-bold mb-3">
@@ -209,10 +209,10 @@
                                 </p>
                                 <div class="d-flex flex-wrap gap-3">
                                     <a t-att-href="book_url" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold shadow-sm">
-                                        <i class="fa fa-calendar-check-o pm-text-primary me-2"/>Book Appointment
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>Book Appointment
                                     </a>
                                     <a t-att-href="check_kennels_url" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
-                                        <i class="fa fa-home me-2"/>Check Kennels
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Check Kennels
                                     </a>
                                 </div>
                             </div>
@@ -222,7 +222,7 @@
                                 <div class="bg-white text-dark rounded-4 p-4 shadow-lg">
                                     <div class="d-flex align-items-center gap-3 mb-3">
                                         <span class="pm-icon-pill">
-                                            <i class="fa fa-clock-o"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                                         </span>
                                         <div>
                                             <div class="text-muted small text-uppercase fw-semibold">Clinic Hours</div>
@@ -237,17 +237,17 @@
                                     <hr class="my-3"/>
                                     <div class="d-flex flex-column gap-2 small">
                                         <div class="d-flex align-items-start gap-2">
-                                            <i class="fa fa-map-marker pm-text-primary mt-1"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary mt-1" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                             <span><t t-out="clinic['address']"/></span>
                                         </div>
                                         <div class="d-flex align-items-center gap-2">
-                                            <i class="fa fa-phone pm-text-primary"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
                                             <a t-att-href="'tel:' + clinic['phone']" class="text-decoration-none text-dark fw-medium">
                                                 <t t-out="clinic['phone']"/>
                                             </a>
                                         </div>
                                         <div class="d-flex align-items-center gap-2">
-                                            <i class="fa fa-envelope-o pm-text-primary"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                                             <a t-att-href="'mailto:' + clinic['email']" class="text-decoration-none text-dark">
                                                 <t t-out="clinic['email']"/>
                                             </a>
@@ -265,7 +265,7 @@
                         <div class="row g-3 text-center text-md-start">
                             <div class="col-md-4">
                                 <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
-                                    <span class="pm-icon-pill"><i class="fa fa-user-md"/></span>
+                                    <span class="pm-icon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4m-2-2h4"/></svg></span>
                                     <div>
                                         <div class="fw-bold">Trusted Veterinary Care</div>
                                         <div class="small text-muted">Diagnostics, vaccinations &amp; wellness plans</div>
@@ -274,7 +274,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
-                                    <span class="pm-icon-pill"><i class="fa fa-scissors"/></span>
+                                    <span class="pm-icon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
                                     <div>
                                         <div class="fw-bold">Senior Grooming Team</div>
                                         <div class="small text-muted">Breed-safe baths, trims &amp; spa care</div>
@@ -283,7 +283,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
-                                    <span class="pm-icon-pill"><i class="fa fa-paw"/></span>
+                                    <span class="pm-icon-pill"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><circle cx="6.5" cy="9.5" r="2.1"/><circle cx="10.2" cy="5.8" r="2.1"/><circle cx="14.8" cy="5.8" r="2.1"/><circle cx="18.2" cy="9.5" r="2.1"/><path d="M12.2 11.2c-3 0-5.6 2.7-5.6 5.5 0 1.8 1.2 2.8 2.8 2.8 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.6 0 2.8-1 2.8-2.8 0-2.8-2.6-5.5-5.6-5.5z"/></svg></span>
                                     <div>
                                         <div class="fw-bold">Safe Boarding Kennels</div>
                                         <div class="small text-muted">Hygienic stays with live slot booking</div>
@@ -304,7 +304,7 @@
                                 <p class="text-muted mb-0">Transparent INR pricing across veterinary, grooming, and boarding services.</p>
                             </div>
                             <a t-att-href="book_url" class="btn pm-btn-primary rounded-pill px-4">
-                                Book a Visit <i class="fa fa-arrow-right ms-1"/>
+                                Book a Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg ms-1" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                             </a>
                         </div>
 
@@ -332,11 +332,11 @@
                                     </p>
                                     <div class="d-flex align-items-center justify-content-between pt-3 border-top">
                                         <span t-if="svc['duration']" class="small text-muted">
-                                            <i class="fa fa-hourglass-half me-1"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4"/></svg>
                                             <t t-out="svc['duration']"/> min
                                         </span>
                                         <span t-else="" class="small text-muted">
-                                            <i class="fa fa-check-circle pm-text-primary me-1"/>Available
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Available
                                         </span>
                                         <a t-attf-href="/pashumitra/book?service_id=#{svc['id']}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                                             Book Now
@@ -347,7 +347,7 @@
                         </div>
 
                         <div t-else="" class="pm-card p-5 text-center">
-                            <i class="fa fa-paw fa-2x text-muted mb-3"/>
+                            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="pm-svg text-muted mb-3 pm-svg-lg" aria-hidden="true"><circle cx="6.5" cy="9.5" r="2.1"/><circle cx="10.2" cy="5.8" r="2.1"/><circle cx="14.8" cy="5.8" r="2.1"/><circle cx="18.2" cy="9.5" r="2.1"/><path d="M12.2 11.2c-3 0-5.6 2.7-5.6 5.5 0 1.8 1.2 2.8 2.8 2.8 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.6 0 2.8-1 2.8-2.8 0-2.8-2.6-5.5-5.6-5.5z"/></svg>
                             <h3 class="h5 fw-bold">Services coming soon</h3>
                             <p class="text-muted mb-3">Reach out to our Ahmedabad clinic directly to inquire about appointments and boarding.</p>
                             <a t-att-href="book_url" class="btn pm-btn-primary rounded-pill px-4">Book Appointment</a>
@@ -367,10 +367,10 @@
                             </div>
                             <div class="d-flex flex-wrap gap-2 flex-shrink-0">
                                 <a t-att-href="book_url" class="btn btn-lg pm-btn-primary rounded-pill px-4">
-                                    <i class="fa fa-calendar me-2"/>Book Appointment
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book Appointment
                                 </a>
                                 <a t-att-href="check_kennels_url" class="btn btn-lg btn-outline-dark rounded-pill px-4">
-                                    <i class="fa fa-home me-2"/>Check Kennels
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Check Kennels
                                 </a>
                             </div>
                         </div>
@@ -402,18 +402,18 @@
                     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
                         <div>
                             <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold d-inline-flex align-items-center mb-2">
-                                <i class="fa fa-arrow-left me-2"/>Back to <t t-out="clinic['branch']"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Back to <t t-out="clinic['branch']"/>
                             </a>
                             <h1 class="h2 fw-bold mb-1">Book an Appointment or Kennel</h1>
                             <p class="text-muted mb-0">
-                                <i class="fa fa-clock-o pm-text-primary me-1"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                                 Clinic Hours: <strong><t t-out="clinic['hours_display']"/></strong> IST
                                 <span class="mx-2 text-muted">•</span>
                                 Live slots for <strong><t t-out="selected_date"/></strong>
                             </p>
                         </div>
                         <a href="#kennels" class="btn btn-outline-dark rounded-pill px-4">
-                            <i class="fa fa-home me-2"/>Kennels (<t t-out="available_kennels_count"/> Available)
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Kennels (<t t-out="available_kennels_count"/> Available)
                         </a>
                     </div>
 
@@ -423,7 +423,7 @@
                     <t t-if="success">
                         <div class="pm-card border-success shadow-sm p-4 p-lg-5 text-center mb-5">
                             <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success" style="width: 72px; height: 72px; font-size: 2rem;">
-                                <i class="fa fa-check"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
                             </div>
                             <h2 class="fw-bold mb-2">Booking Enquiry Confirmed!</h2>
                             <p class="lead text-muted mx-auto mb-4" style="max-width: 640px;">
@@ -447,7 +447,7 @@
                             </div>
                             <div class="d-flex flex-wrap justify-content-center gap-2">
                                 <a href="/pashumitra/book" class="btn pm-btn-primary rounded-pill px-4">
-                                    <i class="fa fa-plus me-2"/>Make Another Booking
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make Another Booking
                                 </a>
                                 <a href="/pashumitra" class="btn btn-outline-secondary rounded-pill px-4">
                                     Return Home
@@ -458,7 +458,7 @@
 
                     <!-- Global / Unexpected Error Alert -->
                     <div t-if="errors.get('general')" class="alert alert-danger rounded-4 d-flex align-items-start gap-2 shadow-sm mb-4" role="alert">
-                        <i class="fa fa-exclamation-triangle mt-1"/>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg mt-1" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5m0 3h.01"/></svg>
                         <div>
                             <strong>Unable to complete booking:</strong>
                             <t t-out="errors['general']"/>
@@ -467,7 +467,7 @@
 
                     <!-- Summary Error Banner when field validation fails -->
                     <div t-if="errors and not errors.get('general')" class="alert alert-danger rounded-4 d-flex align-items-start gap-2 shadow-sm mb-4" role="alert">
-                        <i class="fa fa-exclamation-circle mt-1"/>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg mt-1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
                         <div>
                             <strong>Please fix the highlighted fields below</strong> before submitting your booking enquiry.
                         </div>
@@ -720,7 +720,7 @@
                                         <!-- Submit Button -->
                                         <div class="col-12 pt-2">
                                             <button type="submit" class="btn btn-lg pm-btn-primary rounded-pill w-100 fw-semibold shadow-sm">
-                                                <i class="fa fa-paper-plane me-2"/>Submit Booking Enquiry
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Submit Booking Enquiry
                                             </button>
                                         </div>
                                     </div>
@@ -751,7 +751,7 @@
                                         aria-label="Select date to check live slots"
                                     />
                                     <button type="submit" class="btn btn-sm btn-outline-dark text-nowrap px-3">
-                                        <i class="fa fa-refresh me-1"/>Check Slots
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>Check Slots
                                     </button>
                                 </form>
 
@@ -797,13 +797,13 @@
                             <!-- Clinic Quick Info -->
                             <div class="pm-card p-4 shadow-sm pm-bg-soft">
                                 <h3 class="h6 fw-bold mb-2">
-                                    <i class="fa fa-info-circle pm-text-primary me-1"/> Need help choosing?
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg> Need help choosing?
                                 </h3>
                                 <p class="small text-muted mb-2">
                                     Call <t t-out="clinic['branch']"/> between <strong><t t-out="clinic['hours_display']"/></strong>.
                                 </p>
                                 <a t-att-href="'tel:' + clinic['phone']" class="fw-semibold text-decoration-none pm-text-primary">
-                                    <i class="fa fa-phone me-1"/><t t-out="clinic['phone']"/>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><t t-out="clinic['phone']"/>
                                 </a>
                             </div>
                         </div>
@@ -817,7 +817,7 @@
                         <div class="col-lg-6">
                             <div class="pm-card p-4 h-100 shadow-sm">
                                 <h2 class="h5 fw-bold mb-3">
-                                    <i class="fa fa-users pm-text-primary me-2"/>Our Care Team
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Our Care Team
                                 </h2>
                                 <div t-if="staff_list" class="d-flex flex-column gap-2">
                                     <div t-foreach="staff_list" t-as="member" class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 border bg-light">
@@ -825,7 +825,7 @@
                                             <div class="fw-bold d-flex flex-wrap align-items-center gap-2">
                                                 <span><t t-out="member['name']"/></span>
                                                 <span t-if="member['is_senior']" class="badge rounded-pill bg-warning text-dark">
-                                                    <i class="fa fa-star me-1"/><t t-out="member['badge_label']"/>
+                                                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><t t-out="member['badge_label']"/>
                                                 </span>
                                                 <span t-else="" class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
                                                     <t t-out="member['badge_label']"/>
@@ -848,7 +848,7 @@
                         <div class="col-lg-6">
                             <div class="pm-card p-4 h-100 shadow-sm">
                                 <h2 class="h5 fw-bold mb-3">
-                                    <i class="fa fa-building-o pm-text-primary me-2"/>Rooms &amp; Suites
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h1m4 0h1M9 10h1m4 0h1M9 14h1m4 0h1M10 22v-4h4v4"/></svg>Rooms &amp; Suites
                                 </h2>
                                 <div t-if="rooms" class="row g-2">
                                     <div t-foreach="rooms" t-as="room" class="col-sm-6">
@@ -872,7 +872,7 @@
                         <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
                             <div>
                                 <h2 class="h5 fw-bold mb-0">
-                                    <i class="fa fa-home pm-text-primary me-2"/>Boarding Kennels
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Boarding Kennels
                                 </h2>
                                 <p class="small text-muted mb-0">Live kennel status for safe overnight stays in Ahmedabad.</p>
                             </div>
@@ -963,14 +963,14 @@
                     <!-- Top Action Bar -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pm-no-print">
                         <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold">
-                            <i class="fa fa-arrow-left me-1"/>Back to <t t-out="clinic['branch']"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Back to <t t-out="clinic['branch']"/>
                         </a>
                         <div class="d-flex gap-2">
                             <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-dark rounded-pill px-3">
-                                <i class="fa fa-print me-1"/>Print Card
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v8H6z"/></svg>Print Card
                             </button>
                             <a href="/pashumitra/book" class="btn btn-sm pm-btn-primary rounded-pill px-3">
-                                <i class="fa fa-calendar-check-o me-1"/>Book Visit
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>Book Visit
                             </a>
                         </div>
                     </div>
@@ -984,7 +984,7 @@
                                 </t>
                                 <t t-else="">
                                     <div class="pm-avatar-placeholder">
-                                        <i class="fa fa-paw"/>
+                                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="pm-svg " aria-hidden="true"><circle cx="6.5" cy="9.5" r="2.1"/><circle cx="10.2" cy="5.8" r="2.1"/><circle cx="14.8" cy="5.8" r="2.1"/><circle cx="18.2" cy="9.5" r="2.1"/><path d="M12.2 11.2c-3 0-5.6 2.7-5.6 5.5 0 1.8 1.2 2.8 2.8 2.8 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.6 0 2.8-1 2.8-2.8 0-2.8-2.6-5.5-5.6-5.5z"/></svg>
                                     </div>
                                 </t>
 
@@ -994,7 +994,7 @@
                                             Digital Health Card
                                         </span>
                                         <span t-if="wellness_active" class="badge rounded-pill bg-success text-white px-3 py-1 fw-semibold">
-                                            <i class="fa fa-shield me-1"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M12 2 4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z"/></svg>
                                             Active Wellness
                                             <t t-if="wellness_plan_name">: <t t-out="wellness_plan_name"/></t>
                                         </span>
@@ -1033,7 +1033,7 @@
                                 <div class="col-md-6">
                                     <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
                                         <div class="small text-danger text-uppercase fw-semibold">
-                                            <i class="fa fa-exclamation-triangle me-1"/>Allergies
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5m0 3h.01"/></svg>Allergies
                                         </div>
                                         <div class="fw-semibold text-dark mt-1"><t t-out="allergies"/></div>
                                     </div>
@@ -1041,7 +1041,7 @@
                                 <div class="col-md-6">
                                     <div class="p-3 rounded-3 pm-bg-soft border h-100">
                                         <div class="small pm-text-primary text-uppercase fw-semibold">
-                                            <i class="fa fa-heart-o me-1"/>Temperament
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Temperament
                                         </div>
                                         <div class="fw-semibold text-dark mt-1"><t t-out="temperament"/></div>
                                     </div>
@@ -1054,7 +1054,7 @@
                     <div class="pm-card p-4 shadow-sm mb-4">
                         <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
                             <h2 class="h5 fw-bold mb-0">
-                                <i class="fa fa-medkit pm-text-primary me-2"/>Vaccinations
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v6m-3-3h6"/></svg>Vaccinations
                             </h2>
                             <div class="d-flex flex-wrap gap-2 small">
                                 <span class="badge rounded-pill bg-danger text-white px-2 py-1">
@@ -1110,7 +1110,7 @@
                     <!-- Medical Visits Section -->
                     <div class="pm-card p-4 shadow-sm mb-4">
                         <h2 class="h5 fw-bold mb-3">
-                            <i class="fa fa-stethoscope pm-text-primary me-2"/>Medical Visits
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg pm-text-primary me-2" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>Medical Visits
                         </h2>
 
                         <div t-if="visits" class="d-flex flex-column gap-3">
@@ -1119,7 +1119,7 @@
                                     <div>
                                         <div class="fw-bold"><t t-out="visit['reason']"/></div>
                                         <div t-if="visit['vet_name']" class="small text-muted">
-                                            <i class="fa fa-user-md me-1"/><t t-out="visit['vet_name']"/>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-1" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4m-2-2h4"/></svg><t t-out="visit['vet_name']"/>
                                         </div>
                                     </div>
                                     <span t-if="visit['date']" class="badge bg-white text-dark border rounded-pill px-3 py-2">

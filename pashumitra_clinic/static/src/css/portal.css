@@ -850,3 +850,43 @@ body:has(.pm-portal) {
 .pm-brand:hover .pm-brand-badge {
   transform: rotate(-10deg) scale(1.08);
 }
+
+/* === PM_ICON_FIX_V6: Crisp Inline SVGs & Hero Button Contrast === */
+.pm-svg {
+    width: 1.05em;
+    height: 1.05em;
+    vertical-align: -0.16em;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.pm-svg-lg {
+    width: 2.2em;
+    height: 2.2em;
+}
+.pm-portal .pm-icon-pill {
+    color: #0f766e !important;
+    background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 100%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.14);
+}
+.pm-portal .pm-icon-pill .pm-svg {
+    width: 23px !important;
+    height: 23px !important;
+    vertical-align: 0 !important;
+}
+.pm-portal .btn-outline-light {
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px);
+}
+.pm-portal .btn-outline-light:hover {
+    background: #ffffff !important;
+    color: #064e3b !important;
+    border-color: #ffffff !important;
+}

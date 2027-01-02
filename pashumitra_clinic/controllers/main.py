@@ -494,6 +494,8 @@ class PashuMitraWebsiteController(http.Controller):
         # Pet details (optional)
         cleaned['pet_name'] = (post.get('pet_name') or '').strip()
         cleaned['pet_breed'] = (post.get('pet_breed') or post.get('breed') or '').strip()
+        species_raw = (post.get('species') or '').strip().lower()
+        cleaned['species'] = species_raw if species_raw in ('dog', 'cat') else ''
         cleaned['notes'] = (post.get('notes') or post.get('message') or '').strip()
 
         # Preferred date
@@ -559,6 +561,16 @@ class PashuMitraWebsiteController(http.Controller):
                     else:
                         cleaned[param] = rec.id
 
+        # Dog/Cat species <-> Kennel match guard
+        if post.get('species') and not cleaned.get('species'):
+            errors['species'] = 'Please select either Dog or Cat.'
+        if cleaned.get('kennel_id') and _has_model('pm.kennel'):
+            _ken = request.env['pm.kennel'].sudo().browse(cleaned['kennel_id']).exists()
+            _kt = (_ken.pet_type or '').strip().lower() if _ken and 'pet_type' in _ken._fields else ''
+            if _kt in ('dog', 'cat') and not cleaned.get('species'):
+                errors['species'] = f'Please select Pet Species (Dog or Cat) before choosing a {_kt.title()} Kennel.'
+            elif _kt in ('dog', 'cat') and cleaned.get('species') != _kt:
+                errors['kennel_id'] = f'Species mismatch! You selected {cleaned["species"].title()}, so please choose a {cleaned["species"].title()} Kennel (not {_ken.name}, which is for {_kt.title()}s).'
         return cleaned, errors
 
     def _create_enquiry(self, cleaned):
@@ -614,6 +626,8 @@ class PashuMitraWebsiteController(http.Controller):
                     break
 
         # Linked selections
+        if cleaned.get('species') and 'species' in e_fields:
+            vals['species'] = cleaned['species']
         for fk in ('service_id', 'staff_id', 'room_id', 'kennel_id'):
             if cleaned.get(fk) and fk in e_fields:
                 vals[fk] = cleaned[fk]
@@ -716,6 +730,7 @@ class PashuMitraWebsiteController(http.Controller):
                 'staff_id': str(post.get('staff_id') or '').strip(),
                 'room_id': str(post.get('room_id') or '').strip(),
                 'kennel_id': str(post.get('kennel_id') or '').strip(),
+                'species': (post.get('species') or '').strip().lower(),
                 'notes': (post.get('notes') or post.get('message') or '').strip(),
             }
 
@@ -785,6 +800,7 @@ class PashuMitraWebsiteController(http.Controller):
                 'preferred_date': selected_date.strftime('%Y-%m-%d'),
                 'service_id': str(post.get('service_id') or '').strip(),
                 'kennel_id': str(post.get('kennel_id') or '').strip(),
+                'species': (post.get('species') or '').strip().lower(),
             },
             errors={'date': date_warning} if date_warning else {},
             success=False,

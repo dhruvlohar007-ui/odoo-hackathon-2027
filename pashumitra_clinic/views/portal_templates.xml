@@ -569,6 +569,17 @@
 
                                         <!-- Pet Breed -->
                                         <div class="col-md-6">
+                                            <label for="pm_species" class="form-label fw-semibold">Pet Species <span class="text-danger">*</span></label>
+                                            <select id="pm_species" name="species" t-attf-class="form-select #{errors.get('species') and 'is-invalid' or ''}">
+                                                <option value="">-- Select Dog or Cat --</option>
+                                                <option value="dog" t-att-selected="form_data.get('species') == 'dog'">Dog</option>
+                                                <option value="cat" t-att-selected="form_data.get('species') == 'cat'">Cat</option>
+                                            </select>
+                                            <div t-if="errors.get('species')" class="invalid-feedback d-block">
+                                                <t t-out="errors['species']"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
                                             <label for="pm_pet_breed" class="form-label fw-semibold">Pet Breed</label>
                                             <input
                                                 type="text"

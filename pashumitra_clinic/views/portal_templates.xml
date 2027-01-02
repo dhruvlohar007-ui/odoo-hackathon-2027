@@ -471,7 +471,7 @@
                                             <div t-if="errors.get('phone')" class="invalid-feedback d-block">
                                                 <t t-out="errors['phone']"/>
                                             </div>
-                                            <div t-else="" class="form-text">Minimum 10 digits.</div>
+                                            <div t-else="" class="form-text">Valid 10-digit Indian mobile (e.g. 9876543210).</div>
                                         </div>
 
                                         <!-- Email -->

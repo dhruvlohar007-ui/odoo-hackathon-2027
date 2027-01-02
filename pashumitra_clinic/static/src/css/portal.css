@@ -533,3 +533,56 @@
         print-color-adjust: exact;
     }
 }
+/* === PM_UI_V2: Modern Startup Polish === */
+.pm-portal {
+  background: radial-gradient(circle at 8% 0%, rgba(20,184,166,0.10), transparent 36%), radial-gradient(circle at 92% 8%, rgba(245,158,11,0.08), transparent 30%), #f8fafc !important;
+}
+.pm-portal h1, .pm-portal h2, .pm-portal h3 {
+  letter-spacing: -0.025em;
+}
+.pm-portal .card {
+  border: 1px solid rgba(226,232,240,0.9) !important;
+  border-radius: 1.15rem !important;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  animation: pmFadeUp 0.45s ease both;
+}
+.pm-portal .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(15,118,110,0.11) !important;
+}
+.pm-portal .pm-btn-primary {
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(15,118,110,0.28) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.pm-portal .pm-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15,118,110,0.38) !important;
+  filter: brightness(1.04);
+}
+.pm-portal .form-control, .pm-portal .form-select {
+  border-radius: 0.75rem !important;
+  border-color: #cbd5e1 !important;
+  padding: 0.68rem 0.95rem !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pm-portal .form-control:focus, .pm-portal .form-select:focus {
+  border-color: #0f766e !important;
+  box-shadow: 0 0 0 0.22rem rgba(20,184,166,0.22) !important;
+}
+.pm-portal .badge {
+  letter-spacing: 0.02em;
+  padding: 0.42em 0.8em;
+  border-radius: 999px;
+}
+.pm-portal .table {
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+@keyframes pmFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

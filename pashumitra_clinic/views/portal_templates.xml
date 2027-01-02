@@ -1,5 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <template id="pm_custom_header" name="PashuMitra Custom Header">
+        <nav class="pm-custom-nav">
+            <div class="pm-custom-nav-inner">
+                <a href="/pashumitra" class="pm-brand">
+                    <span class="pm-brand-badge">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="6.5" cy="9.5" r="2.2"/>
+                            <circle cx="10.2" cy="5.8" r="2.2"/>
+                            <circle cx="14.8" cy="5.8" r="2.2"/>
+                            <circle cx="18.2" cy="9.5" r="2.2"/>
+                            <path d="M12.2 11.2c-3.1 0-5.7 2.8-5.7 5.7 0 1.8 1.3 2.9 2.9 2.9 1.1 0 2-.5 2.8-.5s1.7.5 2.8.5c1.6 0 2.9-1.1 2.9-2.9 0-2.9-2.6-5.7-5.7-5.7z"/>
+                        </svg>
+                    </span>
+                    <span>PashuMitra<small>Ahmedabad Pet Care</small></span>
+                </a>
+                <div class="pm-nav-links">
+                    <a href="/pashumitra" class="pm-nav-link">Home</a>
+                    <a href="/pashumitra#services" class="pm-nav-link">Services</a>
+                    <a href="/odoo" class="pm-nav-link">Staff Portal</a>
+                    <a href="/pashumitra/book" class="pm-nav-cta">Book Slot</a>
+                </div>
+            </div>
+        </nav>
+    </template>
+
+    <template id="pm_custom_footer" name="PashuMitra Custom Footer">
+        <footer class="pm-custom-footer">
+            <div class="pm-custom-footer-inner">
+                <div>
+                    <strong style="font-size:1.05rem;">PashuMitra Pet Care</strong> &#183; Ahmedabad, Gujarat<br/>
+                    <span style="opacity:0.85;">Open Daily: 9:00 AM &#8211; 8:00 PM IST &#183; Emergency Walk-Ins Welcome</span>
+                </div>
+                <div>
+                    <a href="tel:+917940002027">+91 79 4000 2027</a> &#183;
+                    <a href="/pashumitra/book">Book Online</a> &#183;
+                    <a href="/odoo">Staff Login</a><br/>
+                    <span style="opacity:0.75;font-size:0.82rem;">&#169; 2027 Team PashuMitra &#183; Powered by Odoo 20</span>
+                </div>
+            </div>
+        </footer>
+    </template>
+
     <!-- =================================================================
          Shared Scoped Styles (Bootstrap 5 + Odoo website.layout friendly)
          ================================================================= -->
@@ -147,6 +190,7 @@
             <t t-set="title" t-value="clinic['branch'] + ' – Veterinary Care, Grooming &amp; Boarding'"/>
             <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
+            <t t-call="pashumitra_clinic.pm_custom_header"/>
             <div class="pm-portal">
                 <!-- Hero Section -->
                 <section class="pm-hero py-5">
@@ -333,6 +377,7 @@
                     </div>
                 </section>
             </div>
+        <t t-call="pashumitra_clinic.pm_custom_footer"/>
         </t>
     </template>
 
@@ -350,6 +395,7 @@
             <t t-set="title" t-value="'Book Appointment – ' + clinic['branch']"/>
             <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
+            <t t-call="pashumitra_clinic.pm_custom_header"/>
             <div class="pm-portal py-5">
                 <div class="container">
                     <!-- Page Header -->
@@ -898,6 +944,7 @@
                     });
                 });
             </script>
+        <t t-call="pashumitra_clinic.pm_custom_footer"/>
         </t>
     </template>
 
@@ -910,6 +957,7 @@
             <t t-set="title" t-value="(pet.name or 'Pet') + ' – Digital Health Card | ' + clinic['branch']"/>
             <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
+            <t t-call="pashumitra_clinic.pm_custom_header"/>
             <div class="pm-portal py-5">
                 <div class="container" style="max-width: 960px;">
                     <!-- Top Action Bar -->
@@ -1096,6 +1144,7 @@
                     </div>
                 </div>
             </div>
+        <t t-call="pashumitra_clinic.pm_custom_footer"/>
         </t>
     </template>
 </odoo>

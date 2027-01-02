@@ -15,13 +15,15 @@
         'views/medical_boarding_views.xml',
         'views/pharmacy_billing_views.xml',
         'views/menus.xml',
-        # Uncomment after Priyal pushes non-empty files:
-        # 'views/portal_templates.xml',
-        # 'reports/clinic_reports.xml',
+        'views/portal_templates.xml',
+        'reports/clinic_reports.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'pashumitra_clinic/static/src/css/portal.css',
+        ],
+        'web.assets_backend': [
+            'pashumitra_clinic/static/src/css/backend.css',
         ],
     },
     'application': True,

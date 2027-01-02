@@ -1,0 +1,102 @@
+/* === PashuMitra Custom Backend Theme (Odoo 20) === */
+:root {
+    --pm-emerald-950: #064e3b;
+    --pm-emerald-800: #0f766e;
+    --pm-emerald-500: #14b8a6;
+    --pm-coral: #f97316;
+    --pm-coral-dark: #ea580c;
+    --pm-cream: #faf8f5;
+}
+
+.o_main_navbar {
+    background: linear-gradient(90deg, var(--pm-emerald-950) 0%, var(--pm-emerald-800) 100%) !important;
+    border-bottom: 2px solid rgba(249, 115, 22, 0.45) !important;
+    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.22) !important;
+}
+
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_nav_entry,
+.o_main_navbar .dropdown-toggle {
+    color: #f0fdfa !important;
+    font-weight: 500;
+    border-radius: 999px;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.o_main_navbar .o_nav_entry:hover,
+.o_main_navbar .dropdown-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.o_action_manager {
+    background-color: var(--pm-cream) !important;
+}
+
+.o_control_panel {
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(15, 118, 110, 0.14) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.btn-primary,
+.o_form_button_create,
+.o_list_button_add {
+    background: linear-gradient(135deg, var(--pm-emerald-800) 0%, var(--pm-emerald-500) 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-primary:hover,
+.o_form_button_create:hover,
+.o_list_button_add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.34);
+    filter: brightness(1.04);
+}
+
+.o_kanban_renderer .o_kanban_record {
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.o_kanban_renderer .o_kanban_record:hover {
+    transform: translateY(-3px);
+    border-color: rgba(15, 118, 110, 0.45) !important;
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.12) !important;
+}
+
+.o_form_view .o_form_sheet_bg {
+    background-color: var(--pm-cream) !important;
+}
+
+.o_form_view .o_form_sheet {
+    border-radius: 16px !important;
+    border: 1px solid rgba(15, 118, 110, 0.12) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+.o_statusbar_status .o_arrow_button_current,
+.o_statusbar_status .btn-primary {
+    background: var(--pm-emerald-950) !important;
+    color: #ffffff !important;
+}
+
+.o_list_table thead th {
+    background-color: #f0fdfa !important;
+    color: #064e3b !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid rgba(15, 118, 110, 0.2) !important;
+}
+
+.o_notebook .nav-link.active {
+    color: var(--pm-emerald-800) !important;
+    border-bottom: 3px solid var(--pm-coral) !important;
+    font-weight: 700 !important;
+}

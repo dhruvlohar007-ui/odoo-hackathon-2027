@@ -1,0 +1,535 @@
+/* --------------------------------------------------------------------------
+   1. Theme Tokens & Base Scope
+   -------------------------------------------------------------------------- */
+.pm-portal {
+    --pm-primary: #0f766e;
+    --pm-primary-dark: #115e59;
+    --pm-primary-light: #14b8a6;
+    --pm-primary-soft: #f0fdfa;
+    --pm-primary-tint: #ccfbf1;
+    --pm-accent: #f59e0b;
+    --pm-accent-dark: #b45309;
+    --pm-accent-soft: #fffbeb;
+    --pm-danger: #dc2626;
+    --pm-danger-dark: #991b1b;
+    --pm-danger-soft: #fef2f2;
+    --pm-danger-border: #fecaca;
+    --pm-success: #16a34a;
+    --pm-success-dark: #166534;
+    --pm-success-soft: #ecfdf5;
+    --pm-success-border: #a7f3d0;
+    --pm-surface: #f8fafc;
+    --pm-card-bg: #ffffff;
+    --pm-border: #e2e8f0;
+    --pm-border-strong: #cbd5e1;
+    --pm-ink: #0f172a;
+    --pm-ink-secondary: #334155;
+    --pm-muted: #64748b;
+    --pm-radius-sm: 0.5rem;
+    --pm-radius-md: 0.75rem;
+    --pm-radius-lg: 1rem;
+    --pm-radius-xl: 1.25rem;
+    --pm-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --pm-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+    --pm-shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+
+    color: var(--pm-ink);
+    background-color: var(--pm-surface);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+}
+
+.pm-portal .pm-text-primary {
+    color: var(--pm-primary) !important;
+}
+
+.pm-portal .pm-bg-soft {
+    background-color: var(--pm-primary-soft) !important;
+}
+
+.pm-portal .pm-btn-primary {
+    background-color: var(--pm-primary);
+    border-color: var(--pm-primary);
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+        transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.pm-portal .pm-btn-primary:hover,
+.pm-portal .pm-btn-primary:focus {
+    background-color: var(--pm-primary-dark);
+    border-color: var(--pm-primary-dark);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+    transform: translateY(-1px);
+}
+
+.pm-portal .pm-btn-primary:active {
+    transform: translateY(0);
+}
+
+.pm-portal a:focus-visible,
+.pm-portal button:focus-visible,
+.pm-portal input:focus-visible,
+.pm-portal select:focus-visible,
+.pm-portal textarea:focus-visible {
+    outline: 2px solid var(--pm-primary-light);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Section
+   -------------------------------------------------------------------------- */
+.pm-portal .pm-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 58%, #0f172a 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-portal .pm-hero::before,
+.pm-portal .pm-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pm-portal .pm-hero::after {
+    right: -110px;
+    top: -110px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(94, 234, 212, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.pm-portal .pm-hero::before {
+    left: -90px;
+    bottom: -140px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+.pm-portal .pm-hero > .container,
+.pm-portal .pm-hero > div {
+    position: relative;
+    z-index: 1;
+}
+
+.pm-portal .pm-hero .display-4 {
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+}
+
+.pm-portal .pm-hero .lead {
+    line-height: 1.6;
+}
+
+.pm-portal .pm-hero .bg-white.rounded-4 {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: var(--pm-shadow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   3. Cards & Service Cards
+   -------------------------------------------------------------------------- */
+.pm-portal .pm-card {
+    background-color: var(--pm-card-bg);
+    border: 1px solid var(--pm-border);
+    border-radius: var(--pm-radius-lg);
+    box-shadow: var(--pm-shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pm-portal .pm-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pm-shadow-md);
+    border-color: #99f6e4;
+}
+
+.pm-portal .pm-icon-pill {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: var(--pm-radius-md);
+    background-color: var(--pm-primary-tint);
+    color: var(--pm-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Service card refinements */
+.pm-portal #services .pm-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-portal #services .pm-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pm-primary) 0%, var(--pm-primary-light) 100%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.pm-portal #services .pm-card:hover::before {
+    opacity: 1;
+}
+
+.pm-portal #services .fs-4.fw-bold {
+    color: var(--pm-primary-dark);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pm-portal #services .btn-outline-secondary {
+    border-color: var(--pm-border-strong);
+    color: var(--pm-ink-secondary);
+    font-weight: 600;
+}
+
+.pm-portal #services .btn-outline-secondary:hover {
+    background-color: var(--pm-primary);
+    border-color: var(--pm-primary);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Status Badges (Vaccination, Wellness, Senior Groomer, Kennel, Room)
+   -------------------------------------------------------------------------- */
+.pm-portal .badge {
+    font-weight: 600;
+    letter-spacing: 0.015em;
+}
+
+/* Custom semantic status badges (usable directly or alongside Bootstrap) */
+.pm-portal .pm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.pm-portal .pm-badge-overdue {
+    background-color: var(--pm-danger-soft);
+    color: var(--pm-danger-dark);
+    border: 1px solid var(--pm-danger-border);
+}
+
+.pm-portal .pm-badge-due-soon {
+    background-color: var(--pm-accent-soft);
+    color: var(--pm-accent-dark);
+    border: 1px solid #fde68a;
+}
+
+.pm-portal .pm-badge-up-to-date,
+.pm-portal .pm-badge-wellness,
+.pm-portal .pm-badge-available {
+    background-color: var(--pm-success-soft);
+    color: var(--pm-success-dark);
+    border: 1px solid var(--pm-success-border);
+}
+
+.pm-portal .pm-badge-senior {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.pm-portal .pm-badge-occupied {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid var(--pm-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   5. Booking Form & Live Slot Grid
+   -------------------------------------------------------------------------- */
+.pm-portal #pmBookingForm .form-label {
+    font-size: 0.875rem;
+    color: var(--pm-ink-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.pm-portal #pmBookingForm .form-control,
+.pm-portal #pmBookingForm .form-select {
+    border: 1px solid var(--pm-border-strong);
+    border-radius: var(--pm-radius-md);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9375rem;
+    color: var(--pm-ink);
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pm-portal #pmBookingForm .form-control:focus,
+.pm-portal #pmBookingForm .form-select:focus {
+    border-color: var(--pm-primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+.pm-portal #pmBookingForm .form-control.is-invalid,
+.pm-portal #pmBookingForm .form-select.is-invalid {
+    border-color: var(--pm-danger);
+    background-color: #fffafa;
+}
+
+.pm-portal #pmBookingForm .form-control.is-invalid:focus,
+.pm-portal #pmBookingForm .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15);
+}
+
+.pm-portal #pmBookingForm .invalid-feedback {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--pm-danger-dark);
+    margin-top: 0.3rem;
+}
+
+.pm-portal #pmBookingForm .form-text {
+    font-size: 0.78rem;
+    color: var(--pm-muted);
+}
+
+/* Live slot pills */
+.pm-portal .pm-slot-pill {
+    border-radius: var(--pm-radius-md);
+    padding: 0.6rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--pm-border);
+    line-height: 1.25;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.pm-portal .pm-slot-free {
+    background-color: var(--pm-success-soft);
+    border-color: var(--pm-success-border);
+    color: #065f46;
+    cursor: pointer;
+}
+
+.pm-portal .pm-slot-free:hover {
+    background-color: #d1fae5;
+    border-color: #10b981;
+    transform: translateY(-1px);
+}
+
+.pm-portal .pm-slot-selected {
+    background-color: var(--pm-primary) !important;
+    border-color: var(--pm-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
+}
+
+.pm-portal .pm-slot-booked {
+    background-color: var(--pm-danger-soft);
+    border-color: var(--pm-danger-border);
+    color: var(--pm-danger-dark);
+    opacity: 0.88;
+    cursor: not-allowed;
+}
+
+/* Kennel cards */
+.pm-portal #kennels .border-success-subtle {
+    border-color: var(--pm-success-border) !important;
+}
+
+.pm-portal #kennels .js-pm-kennel-btn {
+    font-weight: 600;
+}
+
+/* Confirmation card */
+.pm-portal .pm-card.border-success {
+    border-width: 1.5px;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
+}
+
+/* Alert banners */
+.pm-portal .alert {
+    border-width: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Digital Pet Health Card
+   -------------------------------------------------------------------------- */
+.pm-portal .pm-avatar {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    object-fit: cover;
+    border-radius: var(--pm-radius-xl);
+    border: 4px solid #ffffff;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    background-color: #ffffff;
+}
+
+.pm-portal .pm-avatar-placeholder {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    border-radius: var(--pm-radius-xl);
+    background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+    color: var(--pm-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.75rem;
+    border: 4px solid #ffffff;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+}
+
+/* Vaccination table polish */
+.pm-portal .table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pm-muted);
+    font-weight: 700;
+    border-bottom-color: var(--pm-border-strong);
+    white-space: nowrap;
+}
+
+.pm-portal .table tbody td {
+    border-bottom-color: var(--pm-border);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.pm-portal .table-hover tbody tr:hover {
+    background-color: var(--pm-primary-soft);
+}
+
+/* Allergy & temperament highlight boxes */
+.pm-portal .bg-danger-subtle.border-danger-subtle {
+    border-color: #fca5a5 !important;
+    border-left: 4px solid var(--pm-danger) !important;
+}
+
+.pm-portal .pm-bg-soft.border {
+    border-color: var(--pm-primary-tint) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .pm-portal .pm-hero .display-4 {
+        font-size: 2.35rem;
+    }
+
+    .pm-portal .pm-hero::after {
+        width: 260px;
+        height: 260px;
+        right: -90px;
+        top: -90px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pm-portal .pm-hero .display-4 {
+        font-size: 2rem;
+    }
+
+    .pm-portal .pm-hero .lead {
+        font-size: 1rem;
+    }
+
+    .pm-portal .pm-hero .btn-lg {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pm-portal #services .pm-card {
+        padding: 1.25rem !important;
+    }
+
+    .pm-portal .pm-slot-pill {
+        font-size: 0.78rem;
+        padding: 0.55rem 0.45rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pm-portal .pm-avatar,
+    .pm-portal .pm-avatar-placeholder {
+        width: 92px;
+        height: 92px;
+        min-width: 92px;
+        font-size: 2.25rem;
+    }
+
+    .pm-portal .pm-card {
+        border-radius: var(--pm-radius-md);
+    }
+
+    .pm-portal .pm-hero .p-4.p-lg-5 {
+        padding: 1.5rem !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .pm-portal .pm-card,
+    .pm-portal .pm-btn-primary,
+    .pm-portal .pm-slot-pill,
+    .pm-portal #services .pm-card::before {
+        transition: none !important;
+    }
+
+    .pm-portal .pm-card-hover:hover,
+    .pm-portal .pm-btn-primary:hover,
+    .pm-portal .pm-slot-free:hover {
+        transform: none !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. Print Styles (Digital Health Card)
+   -------------------------------------------------------------------------- */
+@media print {
+    header,
+    footer,
+    .pm-no-print {
+        display: none !important;
+    }
+
+    .pm-portal {
+        background: #ffffff !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .pm-portal .pm-hero {
+        background: #0f766e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .pm-portal .pm-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .pm-portal .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

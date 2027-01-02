@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================================================================
+         Shared Scoped Styles (Bootstrap 5 + Odoo website.layout friendly)
+         ================================================================= -->
+    <template id="pashumitra_styles" name="PashuMitra Portal Styles">
+        <style>
+            .pm-portal {
+                --pm-primary: #0f766e;
+                --pm-primary-dark: #115e59;
+                --pm-primary-soft: #ccfbf1;
+                --pm-accent: #f59e0b;
+                --pm-surface: #f8fafc;
+                --pm-ink: #0f172a;
+                --pm-muted: #64748b;
+                color: var(--pm-ink);
+                background-color: var(--pm-surface);
+            }
+            .pm-hero {
+                background: linear-gradient(135deg, #0f766e 0%, #134e4a 60%, #0f172a 100%);
+                color: #ffffff;
+                position: relative;
+                overflow: hidden;
+            }
+            .pm-hero::after {
+                content: "";
+                position: absolute;
+                right: -120px;
+                top: -120px;
+                width: 380px;
+                height: 380px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.06);
+                pointer-events: none;
+            }
+            .pm-btn-primary {
+                background-color: var(--pm-primary);
+                border-color: var(--pm-primary);
+                color: #ffffff;
+            }
+            .pm-btn-primary:hover,
+            .pm-btn-primary:focus {
+                background-color: var(--pm-primary-dark);
+                border-color: var(--pm-primary-dark);
+                color: #ffffff;
+            }
+            .pm-text-primary {
+                color: var(--pm-primary) !important;
+            }
+            .pm-bg-soft {
+                background-color: #f0fdfa;
+            }
+            .pm-card {
+                border: 1px solid #e2e8f0;
+                border-radius: 1rem;
+                background: #ffffff;
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
+            }
+            .pm-card-hover:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+            }
+            .pm-icon-pill {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background-color: var(--pm-primary-soft);
+                color: var(--pm-primary-dark);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+            }
+            .pm-slot-pill {
+                border-radius: 0.75rem;
+                padding: 0.55rem 0.75rem;
+                font-size: 0.875rem;
+                font-weight: 500;
+                text-align: center;
+                border: 1px solid #e2e8f0;
+                transition: all 0.15s ease;
+            }
+            .pm-slot-free {
+                background-color: #ecfdf5;
+                border-color: #a7f3d0;
+                color: #065f46;
+                cursor: pointer;
+            }
+            .pm-slot-free:hover {
+                background-color: #d1fae5;
+                border-color: #10b981;
+            }
+            .pm-slot-selected {
+                background-color: #0f766e !important;
+                border-color: #0f766e !important;
+                color: #ffffff !important;
+                box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+            }
+            .pm-slot-booked {
+                background-color: #fef2f2;
+                border-color: #fecaca;
+                color: #991b1b;
+                opacity: 0.85;
+            }
+            .pm-avatar {
+                width: 112px;
+                height: 112px;
+                object-fit: cover;
+                border-radius: 1.25rem;
+                border: 4px solid #ffffff;
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+            }
+            .pm-avatar-placeholder {
+                width: 112px;
+                height: 112px;
+                border-radius: 1.25rem;
+                background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+                color: #0f766e;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2.75rem;
+                border: 4px solid #ffffff;
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+            }
+            @media print {
+                header, footer, .pm-no-print {
+                    display: none !important;
+                }
+                .pm-portal {
+                    background: #ffffff !important;
+                }
+                .pm-card {
+                    box-shadow: none !important;
+                    border: 1px solid #cbd5e1 !important;
+                }
+            }
+        </style>
+    </template>
+
+    <!-- =================================================================
+         1. Landing Page: GET /pashumitra
+         Template XML ID: pashumitra.website_landing_page
+         ================================================================= -->
+    <template id="website_landing_page" name="PashuMitra Landing Page">
+        <t t-call="website.layout">
+            <t t-set="title" t-value="clinic['branch'] + ' – Veterinary Care, Grooming &amp; Boarding'"/>
+            <t t-call="pashumitra.pashumitra_styles"/>
+
+            <div class="pm-portal">
+                <!-- Hero Section -->
+                <section class="pm-hero py-5">
+                    <div class="container py-lg-4 position-relative">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-7">
+                                <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-3 fw-semibold">
+                                    <i class="fa fa-map-marker pm-text-primary me-1"/>
+                                    <t t-esc="clinic['city']"/>, <t t-esc="clinic['state']"/>
+                                </span>
+                                <h1 class="display-4 fw-bold mb-3">
+                                    <t t-esc="clinic['branch']"/>
+                                </h1>
+                                <p class="lead text-white-50 mb-4 pe-lg-5">
+                                    <t t-esc="clinic['tagline']"/>
+                                </p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a t-att-href="book_url" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold shadow-sm">
+                                        <i class="fa fa-calendar-check-o pm-text-primary me-2"/>Book Appointment
+                                    </a>
+                                    <a t-att-href="check_kennels_url" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                                        <i class="fa fa-home me-2"/>Check Kennels
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Clinic Info & Hours Card -->
+                            <div class="col-lg-5">
+                                <div class="bg-white text-dark rounded-4 p-4 shadow-lg">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <span class="pm-icon-pill">
+                                            <i class="fa fa-clock-o"/>
+                                        </span>
+                                        <div>
+                                            <div class="text-muted small text-uppercase fw-semibold">Clinic Hours</div>
+                                            <div class="fs-4 fw-bold pm-text-primary">
+                                                <t t-esc="clinic['hours_display']"/>
+                                            </div>
+                                            <div class="small text-muted">
+                                                <t t-esc="clinic['hours_detail']"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr class="my-3"/>
+                                    <div class="d-flex flex-column gap-2 small">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <i class="fa fa-map-marker pm-text-primary mt-1"/>
+                                            <span><t t-esc="clinic['address']"/></span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-phone pm-text-primary"/>
+                                            <a t-att-href="'tel:' + clinic['phone']" class="text-decoration-none text-dark fw-medium">
+                                                <t t-esc="clinic['phone']"/>
+                                            </a>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fa fa-envelope-o pm-text-primary"/>
+                                            <a t-att-href="'mailto:' + clinic['email']" class="text-decoration-none text-dark">
+                                                <t t-esc="clinic['email']"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Highlights Strip -->
+                <section class="bg-white border-bottom py-4">
+                    <div class="container">
+                        <div class="row g-3 text-center text-md-start">
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                                    <span class="pm-icon-pill"><i class="fa fa-user-md"/></span>
+                                    <div>
+                                        <div class="fw-bold">Trusted Veterinary Care</div>
+                                        <div class="small text-muted">Diagnostics, vaccinations &amp; wellness plans</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                                    <span class="pm-icon-pill"><i class="fa fa-scissors"/></span>
+                                    <div>
+                                        <div class="fw-bold">Senior Grooming Team</div>
+                                        <div class="small text-muted">Breed-safe baths, trims &amp; spa care</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                                    <span class="pm-icon-pill"><i class="fa fa-paw"/></span>
+                                    <div>
+                                        <div class="fw-bold">Safe Boarding Kennels</div>
+                                        <div class="small text-muted">Hygienic stays with live slot booking</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Services Section -->
+                <section class="py-5" id="services">
+                    <div class="container">
+                        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+                            <div>
+                                <span class="text-uppercase small fw-bold pm-text-primary">Our Services</span>
+                                <h2 class="fw-bold mb-1">Care Tailored for Every Paw</h2>
+                                <p class="text-muted mb-0">Transparent INR pricing across veterinary, grooming, and boarding services.</p>
+                            </div>
+                            <a t-att-href="book_url" class="btn pm-btn-primary rounded-pill px-4">
+                                Book a Visit <i class="fa fa-arrow-right ms-1"/>
+                            </a>
+                        </div>
+
+                        <div t-if="services" class="row g-4">
+                            <div t-foreach="services" t-as="svc" class="col-md-6 col-lg-4">
+                                <div class="pm-card pm-card-hover h-100 p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                        <span class="badge rounded-pill pm-bg-soft pm-text-primary border px-3 py-2 fw-semibold">
+                                            <t t-esc="svc['category']"/>
+                                        </span>
+                                        <span class="fs-4 fw-bold text-dark">
+                                            <t t-esc="svc['price_inr']"/>
+                                        </span>
+                                    </div>
+                                    <h3 class="h5 fw-bold mb-2">
+                                        <t t-esc="svc['name']"/>
+                                    </h3>
+                                    <p class="text-muted small flex-grow-1 mb-3">
+                                        <t t-if="svc['description']">
+                                            <t t-esc="svc['description']"/>
+                                        </t>
+                                        <t t-else="">
+                                            Professional pet care provided at <t t-esc="clinic['branch']"/>.
+                                        </t>
+                                    </p>
+                                    <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+                                        <span t-if="svc['duration']" class="small text-muted">
+                                            <i class="fa fa-hourglass-half me-1"/>
+                                            <t t-esc="svc['duration']"/> min
+                                        </span>
+                                        <span t-else="" class="small text-muted">
+                                            <i class="fa fa-check-circle pm-text-primary me-1"/>Available
+                                        </span>
+                                        <a t-attf-href="/pashumitra/book?service_id=#{svc['id']}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                                            Book Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-else="" class="pm-card p-5 text-center">
+                            <i class="fa fa-paw fa-2x text-muted mb-3"/>
+                            <h3 class="h5 fw-bold">Services coming soon</h3>
+                            <p class="text-muted mb-3">Reach out to our Ahmedabad clinic directly to inquire about appointments and boarding.</p>
+                            <a t-att-href="book_url" class="btn pm-btn-primary rounded-pill px-4">Book Appointment</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom CTA Banner -->
+                <section class="pb-5">
+                    <div class="container">
+                        <div class="rounded-4 p-4 p-lg-5 pm-bg-soft border d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+                            <div>
+                                <h2 class="h3 fw-bold mb-2">Ready to schedule your pet's visit?</h2>
+                                <p class="text-muted mb-0">
+                                    View live time slots between <strong><t t-esc="clinic['hours_display']"/></strong>, pick a Senior Groomer, or check boarding kennel availability.
+                                </p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                                <a t-att-href="book_url" class="btn btn-lg pm-btn-primary rounded-pill px-4">
+                                    <i class="fa fa-calendar me-2"/>Book Appointment
+                                </a>
+                                <a t-att-href="check_kennels_url" class="btn btn-lg btn-outline-dark rounded-pill px-4">
+                                    <i class="fa fa-home me-2"/>Check Kennels
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- =================================================================
+         2. Online Booking Page: GET/POST /pashumitra/book
+         Template XML ID: pashumitra.website_booking_page
+         Includes:
+           - Success confirmation state
+           - Inline validation errors
+           - Services, Staff (Senior Groomer highlight), Rooms, Kennels
+           - Live Free / Booked Slots for selected date
+         ================================================================= -->
+    <template id="website_booking_page" name="PashuMitra Online Booking">
+        <t t-call="website.layout">
+            <t t-set="title" t-value="'Book Appointment – ' + clinic['branch']"/>
+            <t t-call="pashumitra.pashumitra_styles"/>
+
+            <div class="pm-portal py-5">
+                <div class="container">
+                    <!-- Page Header -->
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                        <div>
+                            <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold d-inline-flex align-items-center mb-2">
+                                <i class="fa fa-arrow-left me-2"/>Back to <t t-esc="clinic['branch']"/>
+                            </a>
+                            <h1 class="h2 fw-bold mb-1">Book an Appointment or Kennel</h1>
+                            <p class="text-muted mb-0">
+                                <i class="fa fa-clock-o pm-text-primary me-1"/>
+                                Clinic Hours: <strong><t t-esc="clinic['hours_display']"/></strong> IST
+                                <span class="mx-2 text-muted">•</span>
+                                Live slots for <strong><t t-esc="selected_date"/></strong>
+                            </p>
+                        </div>
+                        <a href="#kennels" class="btn btn-outline-dark rounded-pill px-4">
+                            <i class="fa fa-home me-2"/>Kennels (<t t-esc="available_kennels_count"/> Available)
+                        </a>
+                    </div>
+
+                    <!-- =========================================================
+                         SUCCESS CONFIRMATION VIEW
+                         ========================================================= -->
+                    <t t-if="success">
+                        <div class="pm-card border-success shadow-sm p-4 p-lg-5 text-center mb-5">
+                            <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success" style="width: 72px; height: 72px; font-size: 2rem;">
+                                <i class="fa fa-check"/>
+                            </div>
+                            <h2 class="fw-bold mb-2">Booking Enquiry Confirmed!</h2>
+                            <p class="lead text-muted mx-auto mb-4" style="max-width: 640px;">
+                                <t t-esc="confirmation_message"/>
+                            </p>
+                            <div t-if="enquiry" class="d-inline-flex flex-wrap justify-content-center gap-3 bg-light border rounded-4 px-4 py-3 mb-4 small">
+                                <div>
+                                    <span class="text-muted d-block">Reference</span>
+                                    <strong class="fs-6"><t t-esc="enquiry.display_name or ('#' + str(enquiry.id))"/></strong>
+                                </div>
+                                <div class="vr d-none d-sm-block"/>
+                                <div>
+                                    <span class="text-muted d-block">Date</span>
+                                    <strong class="fs-6"><t t-esc="selected_date"/></strong>
+                                </div>
+                                <div class="vr d-none d-sm-block"/>
+                                <div>
+                                    <span class="text-muted d-block">Source</span>
+                                    <strong class="fs-6 text-capitalize">Website</strong>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <a href="/pashumitra/book" class="btn pm-btn-primary rounded-pill px-4">
+                                    <i class="fa fa-plus me-2"/>Make Another Booking
+                                </a>
+                                <a href="/pashumitra" class="btn btn-outline-secondary rounded-pill px-4">
+                                    Return Home
+                                </a>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Global / Unexpected Error Alert -->
+                    <div t-if="errors.get('general')" class="alert alert-danger rounded-4 d-flex align-items-start gap-2 shadow-sm mb-4" role="alert">
+                        <i class="fa fa-exclamation-triangle mt-1"/>
+                        <div>
+                            <strong>Unable to complete booking:</strong>
+                            <t t-esc="errors['general']"/>
+                        </div>
+                    </div>
+
+                    <!-- Summary Error Banner when field validation fails -->
+                    <div t-if="errors and not errors.get('general')" class="alert alert-danger rounded-4 d-flex align-items-start gap-2 shadow-sm mb-4" role="alert">
+                        <i class="fa fa-exclamation-circle mt-1"/>
+                        <div>
+                            <strong>Please fix the highlighted fields below</strong> before submitting your booking enquiry.
+                        </div>
+                    </div>
+
+                    <!-- Main Booking Grid -->
+                    <div class="row g-4">
+                        <!-- Left Column: Booking Form -->
+                        <div class="col-lg-7">
+                            <div class="pm-card p-4 p-lg-4 shadow-sm">
+                                <h2 class="h4 fw-bold mb-1">Pet Parent &amp; Booking Details</h2>
+                                <p class="text-muted small mb-4">Fields marked with <span class="text-danger">*</span> are required.</p>
+
+                                <form action="/pashumitra/book" method="post" novalidate="novalidate" id="pmBookingForm">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="row g-3">
+                                        <!-- Full Name -->
+                                        <div class="col-md-6">
+                                            <label for="pm_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                            <input
+                                                type="text"
+                                                id="pm_name"
+                                                name="name"
+                                                placeholder="e.g. Riya Mehta"
+                                                t-att-value="form_data.get('name', '')"
+                                                t-attf-class="form-control #{errors.get('name') and 'is-invalid' or ''}"
+                                                required="required"
+                                            />
+                                            <div t-if="errors.get('name')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['name']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Phone -->
+                                        <div class="col-md-6">
+                                            <label for="pm_phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                                            <input
+                                                type="tel"
+                                                id="pm_phone"
+                                                name="phone"
+                                                placeholder="+91 98765 43210"
+                                                t-att-value="form_data.get('phone', '')"
+                                                t-attf-class="form-control #{errors.get('phone') and 'is-invalid' or ''}"
+                                                required="required"
+                                            />
+                                            <div t-if="errors.get('phone')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['phone']"/>
+                                            </div>
+                                            <div t-else="" class="form-text">Minimum 10 digits.</div>
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="col-md-6">
+                                            <label for="pm_email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                                            <input
+                                                type="email"
+                                                id="pm_email"
+                                                name="email"
+                                                placeholder="name@example.com"
+                                                t-att-value="form_data.get('email', '')"
+                                                t-attf-class="form-control #{errors.get('email') and 'is-invalid' or ''}"
+                                                required="required"
+                                            />
+                                            <div t-if="errors.get('email')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['email']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Preferred Date -->
+                                        <div class="col-md-6">
+                                            <label for="pm_date" class="form-label fw-semibold">Preferred Date <span class="text-danger">*</span></label>
+                                            <input
+                                                type="date"
+                                                id="pm_date"
+                                                name="preferred_date"
+                                                t-att-min="today_date"
+                                                t-att-value="form_data.get('preferred_date') or selected_date"
+                                                t-attf-class="form-control #{errors.get('date') and 'is-invalid' or ''}"
+                                                required="required"
+                                            />
+                                            <div t-if="errors.get('date')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['date']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Pet Name -->
+                                        <div class="col-md-6">
+                                            <label for="pm_pet_name" class="form-label fw-semibold">Pet Name</label>
+                                            <input
+                                                type="text"
+                                                id="pm_pet_name"
+                                                name="pet_name"
+                                                placeholder="e.g. Bruno"
+                                                t-att-value="form_data.get('pet_name', '')"
+                                                class="form-control"
+                                            />
+                                        </div>
+
+                                        <!-- Pet Breed -->
+                                        <div class="col-md-6">
+                                            <label for="pm_pet_breed" class="form-label fw-semibold">Pet Breed</label>
+                                            <input
+                                                type="text"
+                                                id="pm_pet_breed"
+                                                name="pet_breed"
+                                                placeholder="e.g. Golden Retriever"
+                                                t-att-value="form_data.get('pet_breed', '')"
+                                                class="form-control"
+                                            />
+                                        </div>
+
+                                        <!-- Service Selection -->
+                                        <div class="col-md-6">
+                                            <label for="pm_service" class="form-label fw-semibold">Service</label>
+                                            <select
+                                                id="pm_service"
+                                                name="service_id"
+                                                t-attf-class="form-select #{errors.get('service_id') and 'is-invalid' or ''}"
+                                            >
+                                                <option value="">-- Select a service --</option>
+                                                <option
+                                                    t-foreach="services"
+                                                    t-as="svc"
+                                                    t-att-value="svc['id']"
+                                                    t-att-selected="str(svc['id']) == form_data.get('service_id')"
+                                                >
+                                                    <t t-esc="svc['name']"/> (<t t-esc="svc['price_inr']"/>)
+                                                </option>
+                                            </select>
+                                            <div t-if="errors.get('service_id')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['service_id']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Preferred Staff / Senior Groomer -->
+                                        <div class="col-md-6">
+                                            <label for="pm_staff" class="form-label fw-semibold">Preferred Staff / Groomer</label>
+                                            <select
+                                                id="pm_staff"
+                                                name="staff_id"
+                                                t-attf-class="form-select #{errors.get('staff_id') and 'is-invalid' or ''}"
+                                            >
+                                                <option value="">Any available team member</option>
+                                                <option
+                                                    t-foreach="staff_list"
+                                                    t-as="member"
+                                                    t-att-value="member['id']"
+                                                    t-att-selected="str(member['id']) == form_data.get('staff_id')"
+                                                >
+                                                    <t t-esc="member['name']"/> — <t t-esc="member['badge_label']"/>
+                                                </option>
+                                            </select>
+                                            <div t-if="errors.get('staff_id')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['staff_id']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Preferred Time Slot -->
+                                        <div class="col-md-6">
+                                            <label for="pm_slot" class="form-label fw-semibold">Preferred Time Slot</label>
+                                            <select
+                                                id="pm_slot"
+                                                name="time_slot"
+                                                t-attf-class="form-select #{errors.get('time_slot') and 'is-invalid' or ''}"
+                                            >
+                                                <option value="">-- Choose a free slot --</option>
+                                                <option
+                                                    t-foreach="free_slots"
+                                                    t-as="slot"
+                                                    t-att-value="slot['code']"
+                                                    t-att-selected="slot['code'] == form_data.get('time_slot')"
+                                                >
+                                                    <t t-esc="slot['label']"/> (Available)
+                                                </option>
+                                                <option
+                                                    t-foreach="booked_slots"
+                                                    t-as="slot"
+                                                    t-att-value="slot['code']"
+                                                    disabled="disabled"
+                                                >
+                                                    <t t-esc="slot['label']"/> (Booked)
+                                                </option>
+                                            </select>
+                                            <div t-if="errors.get('time_slot')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['time_slot']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Preferred Room -->
+                                        <div class="col-md-6">
+                                            <label for="pm_room" class="form-label fw-semibold">Preferred Room</label>
+                                            <select
+                                                id="pm_room"
+                                                name="room_id"
+                                                t-attf-class="form-select #{errors.get('room_id') and 'is-invalid' or ''}"
+                                            >
+                                                <option value="">No preference</option>
+                                                <option
+                                                    t-foreach="rooms"
+                                                    t-as="room"
+                                                    t-att-value="room['id']"
+                                                    t-att-selected="str(room['id']) == form_data.get('room_id')"
+                                                >
+                                                    <t t-esc="room['name']"/> (<t t-esc="room['room_type']"/>)
+                                                </option>
+                                            </select>
+                                            <div t-if="errors.get('room_id')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['room_id']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Kennel Selection -->
+                                        <div class="col-12">
+                                            <label for="pm_kennel" class="form-label fw-semibold">Boarding Kennel (optional)</label>
+                                            <select
+                                                id="pm_kennel"
+                                                name="kennel_id"
+                                                t-attf-class="form-select #{errors.get('kennel_id') and 'is-invalid' or ''}"
+                                            >
+                                                <option value="">Not required / Choose later</option>
+                                                <option
+                                                    t-foreach="kennels"
+                                                    t-as="kennel"
+                                                    t-att-value="kennel['id']"
+                                                    t-att-selected="str(kennel['id']) == form_data.get('kennel_id')"
+                                                >
+                                                    <t t-esc="kennel['name']"/> — <t t-esc="kennel['size']"/>
+                                                    <t t-if="kennel['rate_inr']"> (<t t-esc="kennel['rate_inr']"/>/day)</t>
+                                                    — <t t-esc="kennel['is_available'] and 'Available' or 'Occupied'"/>
+                                                </option>
+                                            </select>
+                                            <div t-if="errors.get('kennel_id')" class="invalid-feedback d-block">
+                                                <t t-esc="errors['kennel_id']"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Notes -->
+                                        <div class="col-12">
+                                            <label for="pm_notes" class="form-label fw-semibold">Notes / Special Instructions</label>
+                                            <textarea
+                                                id="pm_notes"
+                                                name="notes"
+                                                rows="3"
+                                                class="form-control"
+                                                placeholder="Allergies, temperament notes, grooming preferences, or boarding dates..."
+                                            ><t t-esc="form_data.get('notes', '')"/></textarea>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="col-12 pt-2">
+                                            <button type="submit" class="btn btn-lg pm-btn-primary rounded-pill w-100 fw-semibold shadow-sm">
+                                                <i class="fa fa-paper-plane me-2"/>Submit Booking Enquiry
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Live Slots -->
+                        <div class="col-lg-5">
+                            <div class="pm-card p-4 shadow-sm mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h2 class="h5 fw-bold mb-0">Live Time Slots</h2>
+                                        <div class="small text-muted">Click any green slot to select it</div>
+                                    </div>
+                                    <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                                        <t t-esc="len(free_slots)"/> Free
+                                    </span>
+                                </div>
+
+                                <!-- Date Picker to Check Another Date's Live Slots -->
+                                <form action="/pashumitra/book" method="get" class="d-flex gap-2 mb-3">
+                                    <input
+                                        type="date"
+                                        name="date"
+                                        t-att-value="selected_date"
+                                        class="form-control form-control-sm"
+                                        aria-label="Select date to check live slots"
+                                    />
+                                    <button type="submit" class="btn btn-sm btn-outline-dark text-nowrap px-3">
+                                        <i class="fa fa-refresh me-1"/>Check Slots
+                                    </button>
+                                </form>
+
+                                <!-- Legend -->
+                                <div class="d-flex flex-wrap gap-3 small mb-3">
+                                    <span><span class="d-inline-block rounded-circle bg-success me-1" style="width:9px;height:9px;"/>Free (<t t-esc="len(free_slots)"/>)</span>
+                                    <span><span class="d-inline-block rounded-circle bg-danger me-1" style="width:9px;height:9px;"/>Booked (<t t-esc="len(booked_slots)"/>)</span>
+                                </div>
+
+                                <!-- Free Slots Grid -->
+                                <div class="mb-3">
+                                    <div class="small fw-semibold text-uppercase text-muted mb-2">Available Slots</div>
+                                    <div t-if="free_slots" class="row g-2">
+                                        <div t-foreach="free_slots" t-as="slot" class="col-6">
+                                            <button
+                                                type="button"
+                                                t-att-data-slot="slot['code']"
+                                                t-attf-class="btn w-100 pm-slot-pill pm-slot-free js-pm-slot-btn #{slot['code'] == form_data.get('time_slot') and 'pm-slot-selected' or ''}"
+                                            >
+                                                <t t-esc="slot['label']"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div t-else="" class="alert alert-warning py-2 px-3 small mb-0 rounded-3">
+                                        All slots are booked for <t t-esc="selected_date"/>. Please check another date.
+                                    </div>
+                                </div>
+
+                                <!-- Booked Slots Grid -->
+                                <div t-if="booked_slots">
+                                    <div class="small fw-semibold text-uppercase text-muted mb-2">Booked Slots</div>
+                                    <div class="row g-2">
+                                        <div t-foreach="booked_slots" t-as="slot" class="col-6">
+                                            <div class="pm-slot-pill pm-slot-booked">
+                                                <div><t t-esc="slot['label']"/></div>
+                                                <div class="small fw-normal opacity-75">Booked</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Clinic Quick Info -->
+                            <div class="pm-card p-4 shadow-sm pm-bg-soft">
+                                <h3 class="h6 fw-bold mb-2">
+                                    <i class="fa fa-info-circle pm-text-primary me-1"/> Need help choosing?
+                                </h3>
+                                <p class="small text-muted mb-2">
+                                    Call <t t-esc="clinic['branch']"/> between <strong><t t-esc="clinic['hours_display']"/></strong>.
+                                </p>
+                                <a t-att-href="'tel:' + clinic['phone']" class="fw-semibold text-decoration-none pm-text-primary">
+                                    <i class="fa fa-phone me-1"/><t t-esc="clinic['phone']"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =========================================================
+                         Team / Senior Groomers, Rooms & Kennels Overview
+                         ========================================================= -->
+                    <div class="row g-4 mt-2">
+                        <!-- Staff List (highlighting Senior Groomer) -->
+                        <div class="col-lg-6">
+                            <div class="pm-card p-4 h-100 shadow-sm">
+                                <h2 class="h5 fw-bold mb-3">
+                                    <i class="fa fa-users pm-text-primary me-2"/>Our Care Team
+                                </h2>
+                                <div t-if="staff_list" class="d-flex flex-column gap-2">
+                                    <div t-foreach="staff_list" t-as="member" class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 border bg-light">
+                                        <div>
+                                            <div class="fw-bold d-flex flex-wrap align-items-center gap-2">
+                                                <span><t t-esc="member['name']"/></span>
+                                                <span t-if="member['is_senior']" class="badge rounded-pill bg-warning text-dark">
+                                                    <i class="fa fa-star me-1"/><t t-esc="member['badge_label']"/>
+                                                </span>
+                                                <span t-else="" class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
+                                                    <t t-esc="member['badge_label']"/>
+                                                </span>
+                                            </div>
+                                            <div t-if="member['specialization']" class="small text-muted mt-1">
+                                                <t t-esc="member['specialization']"/>
+                                            </div>
+                                        </div>
+                                        <span t-if="member['experience_years']" class="small text-muted text-nowrap">
+                                            <t t-esc="member['experience_years']"/> yrs exp
+                                        </span>
+                                    </div>
+                                </div>
+                                <p t-else="" class="text-muted small mb-0">Team directory will appear here shortly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Rooms List -->
+                        <div class="col-lg-6">
+                            <div class="pm-card p-4 h-100 shadow-sm">
+                                <h2 class="h5 fw-bold mb-3">
+                                    <i class="fa fa-building-o pm-text-primary me-2"/>Rooms &amp; Suites
+                                </h2>
+                                <div t-if="rooms" class="row g-2">
+                                    <div t-foreach="rooms" t-as="room" class="col-sm-6">
+                                        <div class="p-3 rounded-3 border bg-light h-100">
+                                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                                <div class="fw-bold small"><t t-esc="room['name']"/></div>
+                                                <span t-if="room['is_available']" class="badge bg-success-subtle text-success rounded-pill">Open</span>
+                                                <span t-else="" class="badge bg-secondary-subtle text-secondary rounded-pill text-capitalize"><t t-esc="room['status']"/></span>
+                                            </div>
+                                            <div class="small text-muted"><t t-esc="room['room_type']"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p t-else="" class="text-muted small mb-0">Room status will appear here shortly.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Boarding Kennels Section (#kennels) -->
+                    <div class="pm-card p-4 shadow-sm mt-4" id="kennels">
+                        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                            <div>
+                                <h2 class="h5 fw-bold mb-0">
+                                    <i class="fa fa-home pm-text-primary me-2"/>Boarding Kennels
+                                </h2>
+                                <p class="small text-muted mb-0">Live kennel status for safe overnight stays in Ahmedabad.</p>
+                            </div>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                                <t t-esc="available_kennels_count"/> of <t t-esc="len(kennels)"/> Available
+                            </span>
+                        </div>
+                        <div t-if="kennels" class="row g-3">
+                            <div t-foreach="kennels" t-as="kennel" class="col-sm-6 col-md-4 col-lg-3">
+                                <div t-attf-class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between #{kennel['is_available'] and 'bg-white border-success-subtle' or 'bg-light'}">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                            <div class="fw-bold"><t t-esc="kennel['name']"/></div>
+                                            <span t-if="kennel['is_available']" class="badge rounded-pill bg-success text-white">Available</span>
+                                            <span t-else="" class="badge rounded-pill bg-danger text-white text-capitalize"><t t-esc="kennel['status']"/></span>
+                                        </div>
+                                        <div class="small text-muted mb-1">
+                                            Size: <strong class="text-dark"><t t-esc="kennel['size']"/></strong>
+                                        </div>
+                                        <div t-if="kennel['rate_inr']" class="small text-muted">
+                                            Rate: <strong class="pm-text-primary"><t t-esc="kennel['rate_inr']"/>/day</strong>
+                                        </div>
+                                    </div>
+                                    <button
+                                        t-if="kennel['is_available']"
+                                        type="button"
+                                        t-att-data-kennel="kennel['id']"
+                                        class="btn btn-sm btn-outline-success rounded-pill w-100 mt-3 js-pm-kennel-btn"
+                                    >
+                                        Select Kennel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p t-else="" class="text-muted small mb-0">No boarding kennels are currently listed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small vanilla JS helper to pick live slots & kennels into the form -->
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                    var slotSelect = document.getElementById('pm_slot');
+                    var slotButtons = document.querySelectorAll('.js-pm-slot-btn');
+                    slotButtons.forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var code = btn.getAttribute('data-slot');
+                            if (slotSelect) {
+                                slotSelect.value = code;
+                                slotSelect.focus();
+                            }
+                            slotButtons.forEach(function (b) {
+                                b.classList.remove('pm-slot-selected');
+                            });
+                            btn.classList.add('pm-slot-selected');
+                        });
+                    });
+
+                    var kennelSelect = document.getElementById('pm_kennel');
+                    document.querySelectorAll('.js-pm-kennel-btn').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var kennelId = btn.getAttribute('data-kennel');
+                            if (kennelSelect) {
+                                kennelSelect.value = kennelId;
+                                kennelSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                kennelSelect.focus();
+                            }
+                        });
+                    });
+                });
+            </script>
+        </t>
+    </template>
+
+    <!-- =================================================================
+         3. Digital Pet Health Card: GET /pashumitra/health-card/<token>
+         Template XML ID: pashumitra.website_health_card_page
+         ================================================================= -->
+    <template id="website_health_card_page" name="PashuMitra Digital Health Card">
+        <t t-call="website.layout">
+            <t t-set="title" t-value="(pet.name or 'Pet') + ' – Digital Health Card | ' + clinic['branch']"/>
+            <t t-call="pashumitra.pashumitra_styles"/>
+
+            <div class="pm-portal py-5">
+                <div class="container" style="max-width: 960px;">
+                    <!-- Top Action Bar -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pm-no-print">
+                        <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold">
+                            <i class="fa fa-arrow-left me-1"/>Back to <t t-esc="clinic['branch']"/>
+                        </a>
+                        <div class="d-flex gap-2">
+                            <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                                <i class="fa fa-print me-1"/>Print Card
+                            </button>
+                            <a href="/pashumitra/book" class="btn btn-sm pm-btn-primary rounded-pill px-3">
+                                <i class="fa fa-calendar-check-o me-1"/>Book Visit
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Health Card Header -->
+                    <div class="pm-card overflow-hidden shadow-sm mb-4">
+                        <div class="pm-hero p-4 p-lg-5">
+                            <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4 position-relative">
+                                <t t-if="photo_url">
+                                    <img t-att-src="photo_url" t-att-alt="pet.name" class="pm-avatar"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="pm-avatar-placeholder">
+                                        <i class="fa fa-paw"/>
+                                    </div>
+                                </t>
+
+                                <div class="text-center text-sm-start flex-grow-1">
+                                    <div class="d-flex flex-wrap justify-content-center justify-content-sm-start align-items-center gap-2 mb-2">
+                                        <span class="badge rounded-pill bg-white text-dark px-3 py-1 fw-semibold">
+                                            Digital Health Card
+                                        </span>
+                                        <span t-if="wellness_active" class="badge rounded-pill bg-success text-white px-3 py-1 fw-semibold">
+                                            <i class="fa fa-shield me-1"/>
+                                            Active Wellness
+                                            <t t-if="wellness_plan_name">: <t t-esc="wellness_plan_name"/></t>
+                                        </span>
+                                    </div>
+                                    <h1 class="display-6 fw-bold mb-1">
+                                        <t t-esc="pet.name"/>
+                                    </h1>
+                                    <p class="text-white-50 mb-0">
+                                        <t t-esc="clinic['branch']"/> • Issued / Updated: <t t-esc="today_date"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Pet Profile Stats -->
+                        <div class="p-4 bg-white">
+                            <div class="row g-3">
+                                <div class="col-6 col-md-4">
+                                    <div class="p-3 rounded-3 bg-light border h-100">
+                                        <div class="small text-muted text-uppercase fw-semibold">Breed</div>
+                                        <div class="fw-bold mt-1"><t t-esc="breed"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="p-3 rounded-3 bg-light border h-100">
+                                        <div class="small text-muted text-uppercase fw-semibold">Age</div>
+                                        <div class="fw-bold mt-1"><t t-esc="age_display"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="p-3 rounded-3 bg-light border h-100">
+                                        <div class="small text-muted text-uppercase fw-semibold">Weight</div>
+                                        <div class="fw-bold mt-1"><t t-esc="weight_display"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded-3 bg-danger-subtle border border-danger-subtle h-100">
+                                        <div class="small text-danger text-uppercase fw-semibold">
+                                            <i class="fa fa-exclamation-triangle me-1"/>Allergies
+                                        </div>
+                                        <div class="fw-semibold text-dark mt-1"><t t-esc="allergies"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded-3 pm-bg-soft border h-100">
+                                        <div class="small pm-text-primary text-uppercase fw-semibold">
+                                            <i class="fa fa-heart-o me-1"/>Temperament
+                                        </div>
+                                        <div class="fw-semibold text-dark mt-1"><t t-esc="temperament"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vaccinations Section -->
+                    <div class="pm-card p-4 shadow-sm mb-4">
+                        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                            <h2 class="h5 fw-bold mb-0">
+                                <i class="fa fa-medkit pm-text-primary me-2"/>Vaccinations
+                            </h2>
+                            <div class="d-flex flex-wrap gap-2 small">
+                                <span class="badge rounded-pill bg-danger text-white px-2 py-1">
+                                    Overdue: <t t-esc="vaccination_summary['overdue']"/>
+                                </span>
+                                <span class="badge rounded-pill bg-warning text-dark px-2 py-1">
+                                    Due Soon: <t t-esc="vaccination_summary['due_soon']"/>
+                                </span>
+                                <span class="badge rounded-pill bg-success text-white px-2 py-1">
+                                    Up to Date: <t t-esc="vaccination_summary['up_to_date']"/>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div t-if="vaccinations" class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Vaccine</th>
+                                        <th>Date Given</th>
+                                        <th>Next Due</th>
+                                        <th>Batch</th>
+                                        <th class="text-end">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="vaccinations" t-as="vacc">
+                                        <td class="fw-semibold"><t t-esc="vacc['name']"/></td>
+                                        <td class="small text-muted">
+                                            <t t-if="vacc['given_date']"><t t-esc="vacc['given_date']"/></t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                        <td class="small">
+                                            <t t-if="vacc['next_due_date']"><t t-esc="vacc['next_due_date']"/></t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                        <td class="small text-muted">
+                                            <t t-if="vacc['batch_number']"><t t-esc="vacc['batch_number']"/></t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-attf-class="badge rounded-pill px-3 py-2 #{vacc['badge_class']}">
+                                                <t t-esc="vacc['status_label']"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p t-else="" class="text-muted small mb-0">No vaccination records on file yet.</p>
+                    </div>
+
+                    <!-- Medical Visits Section -->
+                    <div class="pm-card p-4 shadow-sm mb-4">
+                        <h2 class="h5 fw-bold mb-3">
+                            <i class="fa fa-stethoscope pm-text-primary me-2"/>Medical Visits
+                        </h2>
+
+                        <div t-if="visits" class="d-flex flex-column gap-3">
+                            <div t-foreach="visits" t-as="visit" class="p-3 rounded-3 border bg-light">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                    <div>
+                                        <div class="fw-bold"><t t-esc="visit['reason']"/></div>
+                                        <div t-if="visit['vet_name']" class="small text-muted">
+                                            <i class="fa fa-user-md me-1"/><t t-esc="visit['vet_name']"/>
+                                        </div>
+                                    </div>
+                                    <span t-if="visit['date']" class="badge bg-white text-dark border rounded-pill px-3 py-2">
+                                        <t t-esc="visit['date']"/>
+                                    </span>
+                                </div>
+                                <div t-if="visit['diagnosis']" class="small mb-1">
+                                    <strong>Diagnosis:</strong> <t t-esc="visit['diagnosis']"/>
+                                </div>
+                                <div t-if="visit['treatment']" class="small text-muted mb-0">
+                                    <strong class="text-dark">Treatment / Notes:</strong> <t t-esc="visit['treatment']"/>
+                                </div>
+                            </div>
+                        </div>
+                        <p t-else="" class="text-muted small mb-0">No medical visits recorded yet.</p>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="text-center small text-muted">
+                        Verified digital record from <strong><t t-esc="clinic['branch']"/></strong> •
+                        <t t-esc="clinic['phone']"/> • Open <t t-esc="clinic['hours_display']"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -140,12 +140,12 @@
 
     <!-- =================================================================
          1. Landing Page: GET /pashumitra
-         Template XML ID: pashumitra.website_landing_page
+         Template XML ID: pashumitra_clinic.website_landing_page
          ================================================================= -->
     <template id="website_landing_page" name="PashuMitra Landing Page">
         <t t-call="website.layout">
             <t t-set="title" t-value="clinic['branch'] + ' – Veterinary Care, Grooming &amp; Boarding'"/>
-            <t t-call="pashumitra.pashumitra_styles"/>
+            <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
             <div class="pm-portal">
                 <!-- Hero Section -->
@@ -155,13 +155,13 @@
                             <div class="col-lg-7">
                                 <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-3 fw-semibold">
                                     <i class="fa fa-map-marker pm-text-primary me-1"/>
-                                    <t t-esc="clinic['city']"/>, <t t-esc="clinic['state']"/>
+                                    <t t-out="clinic['city']"/>, <t t-out="clinic['state']"/>
                                 </span>
                                 <h1 class="display-4 fw-bold mb-3">
-                                    <t t-esc="clinic['branch']"/>
+                                    <t t-out="clinic['branch']"/>
                                 </h1>
                                 <p class="lead text-white-50 mb-4 pe-lg-5">
-                                    <t t-esc="clinic['tagline']"/>
+                                    <t t-out="clinic['tagline']"/>
                                 </p>
                                 <div class="d-flex flex-wrap gap-3">
                                     <a t-att-href="book_url" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold shadow-sm">
@@ -183,10 +183,10 @@
                                         <div>
                                             <div class="text-muted small text-uppercase fw-semibold">Clinic Hours</div>
                                             <div class="fs-4 fw-bold pm-text-primary">
-                                                <t t-esc="clinic['hours_display']"/>
+                                                <t t-out="clinic['hours_display']"/>
                                             </div>
                                             <div class="small text-muted">
-                                                <t t-esc="clinic['hours_detail']"/>
+                                                <t t-out="clinic['hours_detail']"/>
                                             </div>
                                         </div>
                                     </div>
@@ -194,18 +194,18 @@
                                     <div class="d-flex flex-column gap-2 small">
                                         <div class="d-flex align-items-start gap-2">
                                             <i class="fa fa-map-marker pm-text-primary mt-1"/>
-                                            <span><t t-esc="clinic['address']"/></span>
+                                            <span><t t-out="clinic['address']"/></span>
                                         </div>
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="fa fa-phone pm-text-primary"/>
                                             <a t-att-href="'tel:' + clinic['phone']" class="text-decoration-none text-dark fw-medium">
-                                                <t t-esc="clinic['phone']"/>
+                                                <t t-out="clinic['phone']"/>
                                             </a>
                                         </div>
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="fa fa-envelope-o pm-text-primary"/>
                                             <a t-att-href="'mailto:' + clinic['email']" class="text-decoration-none text-dark">
-                                                <t t-esc="clinic['email']"/>
+                                                <t t-out="clinic['email']"/>
                                             </a>
                                         </div>
                                     </div>
@@ -269,27 +269,27 @@
                                 <div class="pm-card pm-card-hover h-100 p-4 d-flex flex-column">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
                                         <span class="badge rounded-pill pm-bg-soft pm-text-primary border px-3 py-2 fw-semibold">
-                                            <t t-esc="svc['category']"/>
+                                            <t t-out="svc['category']"/>
                                         </span>
                                         <span class="fs-4 fw-bold text-dark">
-                                            <t t-esc="svc['price_inr']"/>
+                                            <t t-out="svc['price_inr']"/>
                                         </span>
                                     </div>
                                     <h3 class="h5 fw-bold mb-2">
-                                        <t t-esc="svc['name']"/>
+                                        <t t-out="svc['name']"/>
                                     </h3>
                                     <p class="text-muted small flex-grow-1 mb-3">
                                         <t t-if="svc['description']">
-                                            <t t-esc="svc['description']"/>
+                                            <t t-out="svc['description']"/>
                                         </t>
                                         <t t-else="">
-                                            Professional pet care provided at <t t-esc="clinic['branch']"/>.
+                                            Professional pet care provided at <t t-out="clinic['branch']"/>.
                                         </t>
                                     </p>
                                     <div class="d-flex align-items-center justify-content-between pt-3 border-top">
                                         <span t-if="svc['duration']" class="small text-muted">
                                             <i class="fa fa-hourglass-half me-1"/>
-                                            <t t-esc="svc['duration']"/> min
+                                            <t t-out="svc['duration']"/> min
                                         </span>
                                         <span t-else="" class="small text-muted">
                                             <i class="fa fa-check-circle pm-text-primary me-1"/>Available
@@ -318,7 +318,7 @@
                             <div>
                                 <h2 class="h3 fw-bold mb-2">Ready to schedule your pet's visit?</h2>
                                 <p class="text-muted mb-0">
-                                    View live time slots between <strong><t t-esc="clinic['hours_display']"/></strong>, pick a Senior Groomer, or check boarding kennel availability.
+                                    View live time slots between <strong><t t-out="clinic['hours_display']"/></strong>, pick a Senior Groomer, or check boarding kennel availability.
                                 </p>
                             </div>
                             <div class="d-flex flex-wrap gap-2 flex-shrink-0">
@@ -338,7 +338,7 @@
 
     <!-- =================================================================
          2. Online Booking Page: GET/POST /pashumitra/book
-         Template XML ID: pashumitra.website_booking_page
+         Template XML ID: pashumitra_clinic.website_booking_page
          Includes:
            - Success confirmation state
            - Inline validation errors
@@ -348,7 +348,7 @@
     <template id="website_booking_page" name="PashuMitra Online Booking">
         <t t-call="website.layout">
             <t t-set="title" t-value="'Book Appointment – ' + clinic['branch']"/>
-            <t t-call="pashumitra.pashumitra_styles"/>
+            <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
             <div class="pm-portal py-5">
                 <div class="container">
@@ -356,18 +356,18 @@
                     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
                         <div>
                             <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold d-inline-flex align-items-center mb-2">
-                                <i class="fa fa-arrow-left me-2"/>Back to <t t-esc="clinic['branch']"/>
+                                <i class="fa fa-arrow-left me-2"/>Back to <t t-out="clinic['branch']"/>
                             </a>
                             <h1 class="h2 fw-bold mb-1">Book an Appointment or Kennel</h1>
                             <p class="text-muted mb-0">
                                 <i class="fa fa-clock-o pm-text-primary me-1"/>
-                                Clinic Hours: <strong><t t-esc="clinic['hours_display']"/></strong> IST
+                                Clinic Hours: <strong><t t-out="clinic['hours_display']"/></strong> IST
                                 <span class="mx-2 text-muted">•</span>
-                                Live slots for <strong><t t-esc="selected_date"/></strong>
+                                Live slots for <strong><t t-out="selected_date"/></strong>
                             </p>
                         </div>
                         <a href="#kennels" class="btn btn-outline-dark rounded-pill px-4">
-                            <i class="fa fa-home me-2"/>Kennels (<t t-esc="available_kennels_count"/> Available)
+                            <i class="fa fa-home me-2"/>Kennels (<t t-out="available_kennels_count"/> Available)
                         </a>
                     </div>
 
@@ -381,17 +381,17 @@
                             </div>
                             <h2 class="fw-bold mb-2">Booking Enquiry Confirmed!</h2>
                             <p class="lead text-muted mx-auto mb-4" style="max-width: 640px;">
-                                <t t-esc="confirmation_message"/>
+                                <t t-out="confirmation_message"/>
                             </p>
                             <div t-if="enquiry" class="d-inline-flex flex-wrap justify-content-center gap-3 bg-light border rounded-4 px-4 py-3 mb-4 small">
                                 <div>
                                     <span class="text-muted d-block">Reference</span>
-                                    <strong class="fs-6"><t t-esc="enquiry.display_name or ('#' + str(enquiry.id))"/></strong>
+                                    <strong class="fs-6"><t t-out="enquiry.display_name or ('#' + str(enquiry.id))"/></strong>
                                 </div>
                                 <div class="vr d-none d-sm-block"/>
                                 <div>
                                     <span class="text-muted d-block">Date</span>
-                                    <strong class="fs-6"><t t-esc="selected_date"/></strong>
+                                    <strong class="fs-6"><t t-out="selected_date"/></strong>
                                 </div>
                                 <div class="vr d-none d-sm-block"/>
                                 <div>
@@ -415,7 +415,7 @@
                         <i class="fa fa-exclamation-triangle mt-1"/>
                         <div>
                             <strong>Unable to complete booking:</strong>
-                            <t t-esc="errors['general']"/>
+                            <t t-out="errors['general']"/>
                         </div>
                     </div>
 
@@ -452,7 +452,7 @@
                                                 required="required"
                                             />
                                             <div t-if="errors.get('name')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['name']"/>
+                                                <t t-out="errors['name']"/>
                                             </div>
                                         </div>
 
@@ -469,7 +469,7 @@
                                                 required="required"
                                             />
                                             <div t-if="errors.get('phone')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['phone']"/>
+                                                <t t-out="errors['phone']"/>
                                             </div>
                                             <div t-else="" class="form-text">Minimum 10 digits.</div>
                                         </div>
@@ -487,7 +487,7 @@
                                                 required="required"
                                             />
                                             <div t-if="errors.get('email')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['email']"/>
+                                                <t t-out="errors['email']"/>
                                             </div>
                                         </div>
 
@@ -504,7 +504,7 @@
                                                 required="required"
                                             />
                                             <div t-if="errors.get('date')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['date']"/>
+                                                <t t-out="errors['date']"/>
                                             </div>
                                         </div>
 
@@ -549,11 +549,11 @@
                                                     t-att-value="svc['id']"
                                                     t-att-selected="str(svc['id']) == form_data.get('service_id')"
                                                 >
-                                                    <t t-esc="svc['name']"/> (<t t-esc="svc['price_inr']"/>)
+                                                    <t t-out="svc['name']"/> (<t t-out="svc['price_inr']"/>)
                                                 </option>
                                             </select>
                                             <div t-if="errors.get('service_id')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['service_id']"/>
+                                                <t t-out="errors['service_id']"/>
                                             </div>
                                         </div>
 
@@ -572,11 +572,11 @@
                                                     t-att-value="member['id']"
                                                     t-att-selected="str(member['id']) == form_data.get('staff_id')"
                                                 >
-                                                    <t t-esc="member['name']"/> — <t t-esc="member['badge_label']"/>
+                                                    <t t-out="member['name']"/> — <t t-out="member['badge_label']"/>
                                                 </option>
                                             </select>
                                             <div t-if="errors.get('staff_id')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['staff_id']"/>
+                                                <t t-out="errors['staff_id']"/>
                                             </div>
                                         </div>
 
@@ -595,7 +595,7 @@
                                                     t-att-value="slot['code']"
                                                     t-att-selected="slot['code'] == form_data.get('time_slot')"
                                                 >
-                                                    <t t-esc="slot['label']"/> (Available)
+                                                    <t t-out="slot['label']"/> (Available)
                                                 </option>
                                                 <option
                                                     t-foreach="booked_slots"
@@ -603,11 +603,11 @@
                                                     t-att-value="slot['code']"
                                                     disabled="disabled"
                                                 >
-                                                    <t t-esc="slot['label']"/> (Booked)
+                                                    <t t-out="slot['label']"/> (Booked)
                                                 </option>
                                             </select>
                                             <div t-if="errors.get('time_slot')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['time_slot']"/>
+                                                <t t-out="errors['time_slot']"/>
                                             </div>
                                         </div>
 
@@ -626,11 +626,11 @@
                                                     t-att-value="room['id']"
                                                     t-att-selected="str(room['id']) == form_data.get('room_id')"
                                                 >
-                                                    <t t-esc="room['name']"/> (<t t-esc="room['room_type']"/>)
+                                                    <t t-out="room['name']"/> (<t t-out="room['room_type']"/>)
                                                 </option>
                                             </select>
                                             <div t-if="errors.get('room_id')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['room_id']"/>
+                                                <t t-out="errors['room_id']"/>
                                             </div>
                                         </div>
 
@@ -649,13 +649,13 @@
                                                     t-att-value="kennel['id']"
                                                     t-att-selected="str(kennel['id']) == form_data.get('kennel_id')"
                                                 >
-                                                    <t t-esc="kennel['name']"/> — <t t-esc="kennel['size']"/>
-                                                    <t t-if="kennel['rate_inr']"> (<t t-esc="kennel['rate_inr']"/>/day)</t>
-                                                    — <t t-esc="kennel['is_available'] and 'Available' or 'Occupied'"/>
+                                                    <t t-out="kennel['name']"/> — <t t-out="kennel['size']"/>
+                                                    <t t-if="kennel['rate_inr']"> (<t t-out="kennel['rate_inr']"/>/day)</t>
+                                                    — <t t-out="kennel['is_available'] and 'Available' or 'Occupied'"/>
                                                 </option>
                                             </select>
                                             <div t-if="errors.get('kennel_id')" class="invalid-feedback d-block">
-                                                <t t-esc="errors['kennel_id']"/>
+                                                <t t-out="errors['kennel_id']"/>
                                             </div>
                                         </div>
 
@@ -668,7 +668,7 @@
                                                 rows="3"
                                                 class="form-control"
                                                 placeholder="Allergies, temperament notes, grooming preferences, or boarding dates..."
-                                            ><t t-esc="form_data.get('notes', '')"/></textarea>
+                                            ><t t-out="form_data.get('notes', '')"/></textarea>
                                         </div>
 
                                         <!-- Submit Button -->
@@ -691,7 +691,7 @@
                                         <div class="small text-muted">Click any green slot to select it</div>
                                     </div>
                                     <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
-                                        <t t-esc="len(free_slots)"/> Free
+                                        <t t-out="len(free_slots)"/> Free
                                     </span>
                                 </div>
 
@@ -711,8 +711,8 @@
 
                                 <!-- Legend -->
                                 <div class="d-flex flex-wrap gap-3 small mb-3">
-                                    <span><span class="d-inline-block rounded-circle bg-success me-1" style="width:9px;height:9px;"/>Free (<t t-esc="len(free_slots)"/>)</span>
-                                    <span><span class="d-inline-block rounded-circle bg-danger me-1" style="width:9px;height:9px;"/>Booked (<t t-esc="len(booked_slots)"/>)</span>
+                                    <span><span class="d-inline-block rounded-circle bg-success me-1" style="width:9px;height:9px;"/>Free (<t t-out="len(free_slots)"/>)</span>
+                                    <span><span class="d-inline-block rounded-circle bg-danger me-1" style="width:9px;height:9px;"/>Booked (<t t-out="len(booked_slots)"/>)</span>
                                 </div>
 
                                 <!-- Free Slots Grid -->
@@ -725,12 +725,12 @@
                                                 t-att-data-slot="slot['code']"
                                                 t-attf-class="btn w-100 pm-slot-pill pm-slot-free js-pm-slot-btn #{slot['code'] == form_data.get('time_slot') and 'pm-slot-selected' or ''}"
                                             >
-                                                <t t-esc="slot['label']"/>
+                                                <t t-out="slot['label']"/>
                                             </button>
                                         </div>
                                     </div>
                                     <div t-else="" class="alert alert-warning py-2 px-3 small mb-0 rounded-3">
-                                        All slots are booked for <t t-esc="selected_date"/>. Please check another date.
+                                        All slots are booked for <t t-out="selected_date"/>. Please check another date.
                                     </div>
                                 </div>
 
@@ -740,7 +740,7 @@
                                     <div class="row g-2">
                                         <div t-foreach="booked_slots" t-as="slot" class="col-6">
                                             <div class="pm-slot-pill pm-slot-booked">
-                                                <div><t t-esc="slot['label']"/></div>
+                                                <div><t t-out="slot['label']"/></div>
                                                 <div class="small fw-normal opacity-75">Booked</div>
                                             </div>
                                         </div>
@@ -754,10 +754,10 @@
                                     <i class="fa fa-info-circle pm-text-primary me-1"/> Need help choosing?
                                 </h3>
                                 <p class="small text-muted mb-2">
-                                    Call <t t-esc="clinic['branch']"/> between <strong><t t-esc="clinic['hours_display']"/></strong>.
+                                    Call <t t-out="clinic['branch']"/> between <strong><t t-out="clinic['hours_display']"/></strong>.
                                 </p>
                                 <a t-att-href="'tel:' + clinic['phone']" class="fw-semibold text-decoration-none pm-text-primary">
-                                    <i class="fa fa-phone me-1"/><t t-esc="clinic['phone']"/>
+                                    <i class="fa fa-phone me-1"/><t t-out="clinic['phone']"/>
                                 </a>
                             </div>
                         </div>
@@ -777,20 +777,20 @@
                                     <div t-foreach="staff_list" t-as="member" class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 border bg-light">
                                         <div>
                                             <div class="fw-bold d-flex flex-wrap align-items-center gap-2">
-                                                <span><t t-esc="member['name']"/></span>
+                                                <span><t t-out="member['name']"/></span>
                                                 <span t-if="member['is_senior']" class="badge rounded-pill bg-warning text-dark">
-                                                    <i class="fa fa-star me-1"/><t t-esc="member['badge_label']"/>
+                                                    <i class="fa fa-star me-1"/><t t-out="member['badge_label']"/>
                                                 </span>
                                                 <span t-else="" class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
-                                                    <t t-esc="member['badge_label']"/>
+                                                    <t t-out="member['badge_label']"/>
                                                 </span>
                                             </div>
                                             <div t-if="member['specialization']" class="small text-muted mt-1">
-                                                <t t-esc="member['specialization']"/>
+                                                <t t-out="member['specialization']"/>
                                             </div>
                                         </div>
                                         <span t-if="member['experience_years']" class="small text-muted text-nowrap">
-                                            <t t-esc="member['experience_years']"/> yrs exp
+                                            <t t-out="member['experience_years']"/> yrs exp
                                         </span>
                                     </div>
                                 </div>
@@ -808,11 +808,11 @@
                                     <div t-foreach="rooms" t-as="room" class="col-sm-6">
                                         <div class="p-3 rounded-3 border bg-light h-100">
                                             <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                                <div class="fw-bold small"><t t-esc="room['name']"/></div>
+                                                <div class="fw-bold small"><t t-out="room['name']"/></div>
                                                 <span t-if="room['is_available']" class="badge bg-success-subtle text-success rounded-pill">Open</span>
-                                                <span t-else="" class="badge bg-secondary-subtle text-secondary rounded-pill text-capitalize"><t t-esc="room['status']"/></span>
+                                                <span t-else="" class="badge bg-secondary-subtle text-secondary rounded-pill text-capitalize"><t t-out="room['status']"/></span>
                                             </div>
-                                            <div class="small text-muted"><t t-esc="room['room_type']"/></div>
+                                            <div class="small text-muted"><t t-out="room['room_type']"/></div>
                                         </div>
                                     </div>
                                 </div>
@@ -831,7 +831,7 @@
                                 <p class="small text-muted mb-0">Live kennel status for safe overnight stays in Ahmedabad.</p>
                             </div>
                             <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
-                                <t t-esc="available_kennels_count"/> of <t t-esc="len(kennels)"/> Available
+                                <t t-out="available_kennels_count"/> of <t t-out="len(kennels)"/> Available
                             </span>
                         </div>
                         <div t-if="kennels" class="row g-3">
@@ -839,15 +839,15 @@
                                 <div t-attf-class="p-3 rounded-3 border h-100 d-flex flex-column justify-content-between #{kennel['is_available'] and 'bg-white border-success-subtle' or 'bg-light'}">
                                     <div>
                                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                            <div class="fw-bold"><t t-esc="kennel['name']"/></div>
+                                            <div class="fw-bold"><t t-out="kennel['name']"/></div>
                                             <span t-if="kennel['is_available']" class="badge rounded-pill bg-success text-white">Available</span>
-                                            <span t-else="" class="badge rounded-pill bg-danger text-white text-capitalize"><t t-esc="kennel['status']"/></span>
+                                            <span t-else="" class="badge rounded-pill bg-danger text-white text-capitalize"><t t-out="kennel['status']"/></span>
                                         </div>
                                         <div class="small text-muted mb-1">
-                                            Size: <strong class="text-dark"><t t-esc="kennel['size']"/></strong>
+                                            Size: <strong class="text-dark"><t t-out="kennel['size']"/></strong>
                                         </div>
                                         <div t-if="kennel['rate_inr']" class="small text-muted">
-                                            Rate: <strong class="pm-text-primary"><t t-esc="kennel['rate_inr']"/>/day</strong>
+                                            Rate: <strong class="pm-text-primary"><t t-out="kennel['rate_inr']"/>/day</strong>
                                         </div>
                                     </div>
                                     <button
@@ -903,19 +903,19 @@
 
     <!-- =================================================================
          3. Digital Pet Health Card: GET /pashumitra/health-card/<token>
-         Template XML ID: pashumitra.website_health_card_page
+         Template XML ID: pashumitra_clinic.website_health_card_page
          ================================================================= -->
     <template id="website_health_card_page" name="PashuMitra Digital Health Card">
         <t t-call="website.layout">
             <t t-set="title" t-value="(pet.name or 'Pet') + ' – Digital Health Card | ' + clinic['branch']"/>
-            <t t-call="pashumitra.pashumitra_styles"/>
+            <t t-call="pashumitra_clinic.pashumitra_styles"/>
 
             <div class="pm-portal py-5">
                 <div class="container" style="max-width: 960px;">
                     <!-- Top Action Bar -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pm-no-print">
                         <a href="/pashumitra" class="small text-decoration-none pm-text-primary fw-semibold">
-                            <i class="fa fa-arrow-left me-1"/>Back to <t t-esc="clinic['branch']"/>
+                            <i class="fa fa-arrow-left me-1"/>Back to <t t-out="clinic['branch']"/>
                         </a>
                         <div class="d-flex gap-2">
                             <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-dark rounded-pill px-3">
@@ -948,14 +948,14 @@
                                         <span t-if="wellness_active" class="badge rounded-pill bg-success text-white px-3 py-1 fw-semibold">
                                             <i class="fa fa-shield me-1"/>
                                             Active Wellness
-                                            <t t-if="wellness_plan_name">: <t t-esc="wellness_plan_name"/></t>
+                                            <t t-if="wellness_plan_name">: <t t-out="wellness_plan_name"/></t>
                                         </span>
                                     </div>
                                     <h1 class="display-6 fw-bold mb-1">
-                                        <t t-esc="pet.name"/>
+                                        <t t-out="pet.name"/>
                                     </h1>
                                     <p class="text-white-50 mb-0">
-                                        <t t-esc="clinic['branch']"/> • Issued / Updated: <t t-esc="today_date"/>
+                                        <t t-out="clinic['branch']"/> • Issued / Updated: <t t-out="today_date"/>
                                     </p>
                                 </div>
                             </div>
@@ -967,19 +967,19 @@
                                 <div class="col-6 col-md-4">
                                     <div class="p-3 rounded-3 bg-light border h-100">
                                         <div class="small text-muted text-uppercase fw-semibold">Breed</div>
-                                        <div class="fw-bold mt-1"><t t-esc="breed"/></div>
+                                        <div class="fw-bold mt-1"><t t-out="breed"/></div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-4">
                                     <div class="p-3 rounded-3 bg-light border h-100">
                                         <div class="small text-muted text-uppercase fw-semibold">Age</div>
-                                        <div class="fw-bold mt-1"><t t-esc="age_display"/></div>
+                                        <div class="fw-bold mt-1"><t t-out="age_display"/></div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-4">
                                     <div class="p-3 rounded-3 bg-light border h-100">
                                         <div class="small text-muted text-uppercase fw-semibold">Weight</div>
-                                        <div class="fw-bold mt-1"><t t-esc="weight_display"/></div>
+                                        <div class="fw-bold mt-1"><t t-out="weight_display"/></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -987,7 +987,7 @@
                                         <div class="small text-danger text-uppercase fw-semibold">
                                             <i class="fa fa-exclamation-triangle me-1"/>Allergies
                                         </div>
-                                        <div class="fw-semibold text-dark mt-1"><t t-esc="allergies"/></div>
+                                        <div class="fw-semibold text-dark mt-1"><t t-out="allergies"/></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -995,7 +995,7 @@
                                         <div class="small pm-text-primary text-uppercase fw-semibold">
                                             <i class="fa fa-heart-o me-1"/>Temperament
                                         </div>
-                                        <div class="fw-semibold text-dark mt-1"><t t-esc="temperament"/></div>
+                                        <div class="fw-semibold text-dark mt-1"><t t-out="temperament"/></div>
                                     </div>
                                 </div>
                             </div>
@@ -1010,13 +1010,13 @@
                             </h2>
                             <div class="d-flex flex-wrap gap-2 small">
                                 <span class="badge rounded-pill bg-danger text-white px-2 py-1">
-                                    Overdue: <t t-esc="vaccination_summary['overdue']"/>
+                                    Overdue: <t t-out="vaccination_summary['overdue']"/>
                                 </span>
                                 <span class="badge rounded-pill bg-warning text-dark px-2 py-1">
-                                    Due Soon: <t t-esc="vaccination_summary['due_soon']"/>
+                                    Due Soon: <t t-out="vaccination_summary['due_soon']"/>
                                 </span>
                                 <span class="badge rounded-pill bg-success text-white px-2 py-1">
-                                    Up to Date: <t t-esc="vaccination_summary['up_to_date']"/>
+                                    Up to Date: <t t-out="vaccination_summary['up_to_date']"/>
                                 </span>
                             </div>
                         </div>
@@ -1034,22 +1034,22 @@
                                 </thead>
                                 <tbody>
                                     <tr t-foreach="vaccinations" t-as="vacc">
-                                        <td class="fw-semibold"><t t-esc="vacc['name']"/></td>
+                                        <td class="fw-semibold"><t t-out="vacc['name']"/></td>
                                         <td class="small text-muted">
-                                            <t t-if="vacc['given_date']"><t t-esc="vacc['given_date']"/></t>
+                                            <t t-if="vacc['given_date']"><t t-out="vacc['given_date']"/></t>
                                             <t t-else="">—</t>
                                         </td>
                                         <td class="small">
-                                            <t t-if="vacc['next_due_date']"><t t-esc="vacc['next_due_date']"/></t>
+                                            <t t-if="vacc['next_due_date']"><t t-out="vacc['next_due_date']"/></t>
                                             <t t-else="">—</t>
                                         </td>
                                         <td class="small text-muted">
-                                            <t t-if="vacc['batch_number']"><t t-esc="vacc['batch_number']"/></t>
+                                            <t t-if="vacc['batch_number']"><t t-out="vacc['batch_number']"/></t>
                                             <t t-else="">—</t>
                                         </td>
                                         <td class="text-end">
                                             <span t-attf-class="badge rounded-pill px-3 py-2 #{vacc['badge_class']}">
-                                                <t t-esc="vacc['status_label']"/>
+                                                <t t-out="vacc['status_label']"/>
                                             </span>
                                         </td>
                                     </tr>
@@ -1069,20 +1069,20 @@
                             <div t-foreach="visits" t-as="visit" class="p-3 rounded-3 border bg-light">
                                 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
                                     <div>
-                                        <div class="fw-bold"><t t-esc="visit['reason']"/></div>
+                                        <div class="fw-bold"><t t-out="visit['reason']"/></div>
                                         <div t-if="visit['vet_name']" class="small text-muted">
-                                            <i class="fa fa-user-md me-1"/><t t-esc="visit['vet_name']"/>
+                                            <i class="fa fa-user-md me-1"/><t t-out="visit['vet_name']"/>
                                         </div>
                                     </div>
                                     <span t-if="visit['date']" class="badge bg-white text-dark border rounded-pill px-3 py-2">
-                                        <t t-esc="visit['date']"/>
+                                        <t t-out="visit['date']"/>
                                     </span>
                                 </div>
                                 <div t-if="visit['diagnosis']" class="small mb-1">
-                                    <strong>Diagnosis:</strong> <t t-esc="visit['diagnosis']"/>
+                                    <strong>Diagnosis:</strong> <t t-out="visit['diagnosis']"/>
                                 </div>
                                 <div t-if="visit['treatment']" class="small text-muted mb-0">
-                                    <strong class="text-dark">Treatment / Notes:</strong> <t t-esc="visit['treatment']"/>
+                                    <strong class="text-dark">Treatment / Notes:</strong> <t t-out="visit['treatment']"/>
                                 </div>
                             </div>
                         </div>
@@ -1091,8 +1091,8 @@
 
                     <!-- Card Footer -->
                     <div class="text-center small text-muted">
-                        Verified digital record from <strong><t t-esc="clinic['branch']"/></strong> •
-                        <t t-esc="clinic['phone']"/> • Open <t t-esc="clinic['hours_display']"/>
+                        Verified digital record from <strong><t t-out="clinic['branch']"/></strong> •
+                        <t t-out="clinic['phone']"/> • Open <t t-out="clinic['hours_display']"/>
                     </div>
                 </div>
             </div>

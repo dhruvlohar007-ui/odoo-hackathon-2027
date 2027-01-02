@@ -674,7 +674,7 @@ class PashuMitraWebsiteController(http.Controller):
             'book_url': '/pashumitra/book',
             'check_kennels_url': '/pashumitra/book#kennels',
         }
-        return request.render('pashumitra.website_landing_page', values)
+        return request.render('pashumitra_clinic.website_landing_page', values)
 
     # ------------------------------------------------------------------
     # 2. Online Booking Form & Live Slots
@@ -718,7 +718,7 @@ class PashuMitraWebsiteController(http.Controller):
                     errors=errors,
                     success=False,
                 )
-                return request.render('pashumitra.website_booking_page', ctx)
+                return request.render('pashumitra_clinic.website_booking_page', ctx)
 
             try:
                 enquiry = self._create_enquiry(cleaned)
@@ -731,7 +731,7 @@ class PashuMitraWebsiteController(http.Controller):
                     errors=errors,
                     success=False,
                 )
-                return request.render('pashumitra.website_booking_page', ctx)
+                return request.render('pashumitra_clinic.website_booking_page', ctx)
             except Exception:
                 _logger.exception('Unexpected error while creating pm.enquiry from /pashumitra/book')
                 errors['general'] = (
@@ -744,7 +744,7 @@ class PashuMitraWebsiteController(http.Controller):
                     errors=errors,
                     success=False,
                 )
-                return request.render('pashumitra.website_booking_page', ctx)
+                return request.render('pashumitra_clinic.website_booking_page', ctx)
 
             ref = _get_field_value(enquiry, ('reference', 'code', 'name'), default=f'#{enquiry.id}')
             slot_msg = f" at {cleaned['time_slot']}" if cleaned['time_slot'] else ''
@@ -762,7 +762,7 @@ class PashuMitraWebsiteController(http.Controller):
                 enquiry=enquiry,
                 confirmation_message=confirmation_message,
             )
-            return request.render('pashumitra.website_booking_page', ctx)
+            return request.render('pashumitra_clinic.website_booking_page', ctx)
 
         # GET request
         raw_date = post.get('date') or post.get('preferred_date')
@@ -781,7 +781,7 @@ class PashuMitraWebsiteController(http.Controller):
             errors={'date': date_warning} if date_warning else {},
             success=False,
         )
-        return request.render('pashumitra.website_booking_page', ctx)
+        return request.render('pashumitra_clinic.website_booking_page', ctx)
 
     # ------------------------------------------------------------------
     # 3. Digital Pet Health Card
@@ -925,4 +925,4 @@ class PashuMitraWebsiteController(http.Controller):
             'vaccination_summary': status_counts,
             'today_date': today.strftime('%d %b %Y'),
         }
-        return request.render('pashumitra.website_health_card_page', values)
+        return request.render('pashumitra_clinic.website_health_card_page', values)

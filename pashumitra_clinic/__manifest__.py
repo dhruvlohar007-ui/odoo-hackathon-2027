@@ -22,9 +22,6 @@
         'web.assets_frontend': [
             'pashumitra_clinic/static/src/css/portal.css',
         ],
-        'web.assets_backend': [
-            'pashumitra_clinic/static/src/css/backend.css',
-        ],
     },
     'application': True,
     'installable': True,

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================ -->
+    <!-- pm.visit                                                         -->
+    <!-- ================================================================ -->
+    <record id="view_pm_visit_list" model="ir.ui.view">
+        <field name="name">pm.visit.list</field>
+        <field name="model">pm.visit</field>
+        <field name="arch" type="xml">
+            <list string="Medical Visits">
+                <field name="name"/>
+                <field name="visit_date"/>
+                <field name="pet_id"/>
+                <field name="vet_id"/>
+                <field name="weight_kg"/>
+                <field name="diagnosis"/>
+                <field name="bill_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_visit_form" model="ir.ui.view">
+        <field name="name">pm.visit.form</field>
+        <field name="model">pm.visit</field>
+        <field name="arch" type="xml">
+            <form string="Medical Visit">
+                <header>
+                    <button name="action_create_bill" string="Create Bill" type="object"
+                            class="btn-primary" invisible="bill_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Visit Information">
+                            <field name="pet_id"/>
+                            <field name="vet_id"/>
+                            <field name="appointment_id"/>
+                        </group>
+                        <group string="Vitals &amp; Billing">
+                            <field name="visit_date"/>
+                            <field name="weight_kg"/>
+                            <field name="bill_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Clinical Notes" name="clinical">
+                            <group>
+                                <field name="symptoms" placeholder="Observed symptoms, appetite, energy..."/>
+                                <field name="diagnosis" placeholder="Primary diagnosis..."/>
+                                <field name="treatment_notes" placeholder="Treatment administered &amp; follow-up advice..."/>
+                            </group>
+                        </page>
+                        <page string="Prescriptions" name="prescriptions">
+                            <field name="prescription_ids">
+                                <list string="Prescription Lines" editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="dosage"/>
+                                    <field name="duration_days"/>
+                                    <field name="quantity"/>
+                                    <field name="instructions"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_visit_search" model="ir.ui.view">
+        <field name="name">pm.visit.search</field>
+        <field name="model">pm.visit</field>
+        <field name="arch" type="xml">
+            <search string="Search Medical Visits">
+                <field name="name"/>
+                <field name="pet_id"/>
+                <field name="vet_id"/>
+                <field name="diagnosis"/>
+                <filter name="filter_unbilled" string="Not Billed" domain="[('bill_id', '=', False)]"/>
+                <group>
+                    <filter name="group_pet" string="Pet" context="{'group_by': 'pet_id'}"/>
+                    <filter name="group_vet" string="Veterinarian" context="{'group_by': 'vet_id'}"/>
+                    <filter name="group_visit_date" string="Visit Date" context="{'group_by': 'visit_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pm_visit" model="ir.actions.act_window">
+        <field name="name">Medical Visits</field>
+        <field name="res_model">pm.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pm_visit_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.vaccination                                                   -->
+    <!-- ================================================================ -->
+    <record id="view_pm_vaccination_list" model="ir.ui.view">
+        <field name="name">pm.vaccination.list</field>
+        <field name="model">pm.vaccination</field>
+        <field name="arch" type="xml">
+            <list string="Vaccinations"
+                  decoration-danger="status == 'overdue'"
+                  decoration-warning="status == 'due_soon'">
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="vaccine_name"/>
+                <field name="date_given"/>
+                <field name="next_due_date"/>
+                <field name="batch_number"/>
+                <field name="vet_id"/>
+                <field name="alert_sent"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'up_to_date'"
+                       decoration-warning="status == 'due_soon'"
+                       decoration-danger="status == 'overdue'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_vaccination_form" model="ir.ui.view">
+        <field name="name">pm.vaccination.form</field>
+        <field name="model">pm.vaccination</field>
+        <field name="arch" type="xml">
+            <form string="Vaccination Record">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="up_to_date,due_soon,overdue"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Pet &amp; Vaccine">
+                            <field name="pet_id"/>
+                            <field name="owner_id" readonly="1"/>
+                            <field name="vaccine_name"/>
+                            <field name="batch_number"/>
+                        </group>
+                        <group string="Schedule &amp; Proof">
+                            <field name="date_given"/>
+                            <field name="next_due_date"/>
+                            <field name="vet_id"/>
+                            <field name="alert_sent" readonly="1"/>
+                            <field name="certificate"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_vaccination_search" model="ir.ui.view">
+        <field name="name">pm.vaccination.search</field>
+        <field name="model">pm.vaccination</field>
+        <field name="arch" type="xml">
+            <search string="Search Vaccinations">
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="vaccine_name"/>
+                <field name="batch_number"/>
+                <filter name="filter_overdue" string="Overdue" domain="[('status', '=', 'overdue')]"/>
+                <filter name="filter_due_soon" string="Due Soon" domain="[('status', '=', 'due_soon')]"/>
+                <filter name="filter_up_to_date" string="Up to Date" domain="[('status', '=', 'up_to_date')]"/>
+                <separator/>
+                <filter name="filter_alert_pending" string="Alert Not Sent" domain="[('alert_sent', '=', False), ('status', 'in', ('due_soon', 'overdue'))]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_vaccine" string="Vaccine" context="{'group_by': 'vaccine_name'}"/>
+                    <filter name="group_due_date" string="Next Due Date" context="{'group_by': 'next_due_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pm_vaccination" model="ir.actions.act_window">
+        <field name="name">Vaccinations</field>
+        <field name="res_model">pm.vaccination</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pm_vaccination_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.kennel                                                        -->
+    <!-- ================================================================ -->
+    <record id="view_pm_kennel_kanban" model="ir.ui.view">
+        <field name="name">pm.kennel.kanban</field>
+        <field name="model">pm.kennel</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="pet_type">
+                <field name="pet_type"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="card">
+                        <main>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="pet_type" widget="badge"
+                                       decoration-info="pet_type == 'dog'"
+                                       decoration-warning="pet_type == 'cat'"/>
+                            </div>
+                            <div class="mt-2 text-muted">
+                                Rate / Night: <field name="rate_per_night" class="fw-semibold text-body"/>
+                            </div>
+                            <div class="mt-1">
+                                <span class="badge text-bg-danger" invisible="active">Inactive</span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pm_kennel_list" model="ir.ui.view">
+        <field name="name">pm.kennel.list</field>
+        <field name="model">pm.kennel</field>
+        <field name="arch" type="xml">
+            <list string="Boarding Kennels" decoration-muted="not active">
+                <field name="name"/>
+                <field name="pet_type" widget="badge"
+                       decoration-info="pet_type == 'dog'"
+                       decoration-warning="pet_type == 'cat'"/>
+                <field name="rate_per_night"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_kennel_form" model="ir.ui.view">
+        <field name="name">pm.kennel.form</field>
+        <field name="model">pm.kennel</field>
+        <field name="arch" type="xml">
+            <form string="Kennel">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Dog Kennel D1"/>
+                            <field name="pet_type"/>
+                        </group>
+                        <group>
+                            <field name="rate_per_night"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_kennel_search" model="ir.ui.view">
+        <field name="name">pm.kennel.search</field>
+        <field name="model">pm.kennel</field>
+        <field name="arch" type="xml">
+            <search string="Search Kennels">
+                <field name="name"/>
+                <filter name="filter_dog" string="Dog Kennels" domain="[('pet_type', '=', 'dog')]"/>
+                <filter name="filter_cat" string="Cat Kennels" domain="[('pet_type', '=', 'cat')]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_pet_type" string="Pet Type" context="{'group_by': 'pet_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pm_kennel" model="ir.actions.act_window">
+        <field name="name">Kennels</field>
+        <field name="res_model">pm.kennel</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_pm_kennel_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.boarding                                                      -->
+    <!-- ================================================================ -->
+    <record id="view_pm_boarding_list" model="ir.ui.view">
+        <field name="name">pm.boarding.list</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <list string="Boarding Stays"
+                  decoration-info="state == 'confirmed'"
+                  decoration-warning="state == 'checked_in'"
+                  decoration-success="state == 'checked_out'"
+                  decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="kennel_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="nights"/>
+                <field name="total_amount"/>
+                <field name="advance_paid"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'confirmed'"
+                       decoration-warning="state == 'checked_in'"
+                       decoration-success="state == 'checked_out'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_form" model="ir.ui.view">
+        <field name="name">pm.boarding.form</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <form string="Boarding Stay">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_check_in" string="Check In" type="object"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_check_out" string="Check Out" type="object"
+                            class="btn-primary" invisible="state != 'checked_in'"/>
+                    <button name="action_create_bill" string="Create Bill" type="object"
+                            invisible="state not in ('confirmed', 'checked_in', 'checked_out') or bill_id"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('checked_out', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,checked_in,checked_out"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Guest &amp; Kennel">
+                            <field name="pet_id"/>
+                            <field name="owner_id" readonly="1"/>
+                            <field name="kennel_id"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                            <field name="nights" readonly="1"/>
+                        </group>
+                        <group string="Charges &amp; Advance">
+                            <field name="rate_per_night"/>
+                            <field name="total_amount" readonly="1"/>
+                            <field name="advance_required" readonly="1"/>
+                            <field name="advance_paid"/>
+                            <field name="bill_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Diet &amp; Medication" name="care_plan">
+                            <group>
+                                <field name="special_diet" placeholder="Special food schedule, allergies, portion size..."/>
+                                <field name="medication_notes" placeholder="Morning / evening medicines &amp; dosages..."/>
+                            </group>
+                        </page>
+                        <page string="Daily Care Checklist" name="care_logs">
+                            <field name="care_log_ids">
+                                <list string="Daily Care Logs" editable="bottom">
+                                    <field name="care_date"/>
+                                    <field name="morning_meal_done"/>
+                                    <field name="evening_meal_done"/>
+                                    <field name="medication_done"/>
+                                    <field name="walk_done"/>
+                                    <field name="photo" widget="image" options="{'size': [40, 40]}"/>
+                                    <field name="caretaker_id"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_kanban" model="ir.ui.view">
+        <field name="name">pm.boarding.kanban</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <main>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <field name="name" class="fw-bold"/>
+                                <field name="kennel_id" widget="badge"/>
+                            </div>
+                            <div class="fw-semibold mt-1"><field name="pet_id"/></div>
+                            <div class="text-muted"><field name="owner_id"/></div>
+                            <div class="mt-1">
+                                <field name="check_in"/> → <field name="check_out"/> (<field name="nights"/> nights)
+                            </div>
+                            <div class="d-flex justify-content-between mt-1 text-muted">
+                                <span>Total: <field name="total_amount"/></span>
+                                <span>Adv: <field name="advance_paid"/></span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_calendar" model="ir.ui.view">
+        <field name="name">pm.boarding.calendar</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <calendar string="Boarding Calendar"
+                      date_start="check_in"
+                      date_stop="check_out"
+                      color="kennel_id"
+                      mode="month">
+                <field name="pet_id"/>
+                <field name="kennel_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_search" model="ir.ui.view">
+        <field name="name">pm.boarding.search</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <search string="Search Boarding Stays">
+                <field name="name"/>
+                <field name="pet_id"/>
+                <field name="owner_id"/>
+                <field name="kennel_id"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_checked_in" string="Checked In" domain="[('state', '=', 'checked_in')]"/>
+                <filter name="filter_checked_out" string="Checked Out" domain="[('state', '=', 'checked_out')]"/>
+                <group>
+                    <filter name="group_kennel" string="Kennel" context="{'group_by': 'kennel_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_check_in" string="Check-in Date" context="{'group_by': 'check_in:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_graph" model="ir.ui.view">
+        <field name="name">pm.boarding.graph</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <graph string="Kennel Occupancy" type="bar">
+                <field name="kennel_id"/>
+                <field name="nights" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_pm_boarding_pivot" model="ir.ui.view">
+        <field name="name">pm.boarding.pivot</field>
+        <field name="model">pm.boarding</field>
+        <field name="arch" type="xml">
+            <pivot string="Kennel Occupancy">
+                <field name="kennel_id" type="row"/>
+                <field name="check_in" interval="month" type="col"/>
+                <field name="nights" type="measure"/>
+                <field name="total_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_pm_boarding" model="ir.actions.act_window">
+        <field name="name">Boarding Stays</field>
+        <field name="res_model">pm.boarding</field>
+        <field name="view_mode">kanban,calendar,list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_pm_boarding_search"/>
+    </record>
+
+    <record id="action_pm_kennel_occupancy" model="ir.actions.act_window">
+        <field name="name">Kennel Occupancy</field>
+        <field name="res_model">pm.boarding</field>
+        <field name="view_mode">graph,pivot,calendar,list</field>
+        <field name="domain">[('state', '!=', 'cancelled')]</field>
+        <field name="search_view_id" ref="view_pm_boarding_search"/>
+    </record>
+</odoo>

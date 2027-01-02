@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-Level Menu -->
+    <menuitem id="menu_pm_root"
+              name="PashuMitra"
+              sequence="10"/>
+
+    <!-- Direct Operational Menus -->
+    <menuitem id="menu_pm_enquiries"
+              name="Enquiries"
+              parent="menu_pm_root"
+              action="action_pm_enquiry"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_pets"
+              name="Pets &amp; Families"
+              parent="menu_pm_root"
+              action="action_pm_pet"
+              sequence="20"/>
+
+    <menuitem id="menu_pm_appointments"
+              name="Appointments"
+              parent="menu_pm_root"
+              action="action_pm_appointment"
+              sequence="30"/>
+
+    <!-- Medical -->
+    <menuitem id="menu_pm_medical"
+              name="Medical"
+              parent="menu_pm_root"
+              sequence="40"/>
+
+    <menuitem id="menu_pm_visits"
+              name="Visits"
+              parent="menu_pm_medical"
+              action="action_pm_visit"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_vaccinations"
+              name="Vaccinations"
+              parent="menu_pm_medical"
+              action="action_pm_vaccination"
+              sequence="20"/>
+
+    <!-- Boarding -->
+    <menuitem id="menu_pm_boarding_root"
+              name="Boarding"
+              parent="menu_pm_root"
+              sequence="50"/>
+
+    <menuitem id="menu_pm_boarding_stays"
+              name="Stays"
+              parent="menu_pm_boarding_root"
+              action="action_pm_boarding"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_kennels"
+              name="Kennels"
+              parent="menu_pm_boarding_root"
+              action="action_pm_kennel"
+              sequence="20"/>
+
+    <!-- Pharmacy -->
+    <menuitem id="menu_pm_pharmacy"
+              name="Pharmacy"
+              parent="menu_pm_root"
+              sequence="60"/>
+
+    <menuitem id="menu_pm_products"
+              name="Products"
+              parent="menu_pm_pharmacy"
+              action="action_pm_product"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_wellness_plans"
+              name="Wellness Plans"
+              parent="menu_pm_pharmacy"
+              action="action_pm_wellness_plan"
+              sequence="20"/>
+
+    <!-- Billing -->
+    <menuitem id="menu_pm_billing"
+              name="Billing"
+              parent="menu_pm_root"
+              sequence="70"/>
+
+    <menuitem id="menu_pm_bills"
+              name="GST Bills"
+              parent="menu_pm_billing"
+              action="action_pm_bill"
+              sequence="10"/>
+
+    <!-- Analytics (Owner Dashboard) -->
+    <menuitem id="menu_pm_analytics"
+              name="Analytics"
+              parent="menu_pm_root"
+              sequence="80"/>
+
+    <menuitem id="menu_pm_analytics_revenue_service"
+              name="Revenue by Service / Line Type"
+              parent="menu_pm_analytics"
+              action="action_pm_revenue_by_service"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_analytics_clinic_revenue"
+              name="Daily / Monthly Clinic Revenue"
+              parent="menu_pm_analytics"
+              action="action_pm_clinic_revenue"
+              sequence="20"/>
+
+    <menuitem id="menu_pm_analytics_kennel_occupancy"
+              name="Kennel Occupancy"
+              parent="menu_pm_analytics"
+              action="action_pm_kennel_occupancy"
+              sequence="30"/>
+
+    <menuitem id="menu_pm_analytics_enquiry_conversion"
+              name="Enquiry Conversion"
+              parent="menu_pm_analytics"
+              action="action_pm_enquiry_analytics"
+              sequence="40"/>
+
+    <menuitem id="menu_pm_analytics_top_pharmacy"
+              name="Top Selling Pharmacy Products"
+              parent="menu_pm_analytics"
+              action="action_pm_top_pharmacy_products"
+              sequence="50"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_pm_config"
+              name="Configuration"
+              parent="menu_pm_root"
+              sequence="90"/>
+
+    <menuitem id="menu_pm_staff"
+              name="Staff"
+              parent="menu_pm_config"
+              action="action_pm_staff"
+              sequence="10"/>
+
+    <menuitem id="menu_pm_rooms"
+              name="Rooms"
+              parent="menu_pm_config"
+              action="action_pm_room"
+              sequence="20"/>
+
+    <menuitem id="menu_pm_services"
+              name="Services"
+              parent="menu_pm_config"
+              action="action_pm_service"
+              sequence="30"/>
+</odoo>

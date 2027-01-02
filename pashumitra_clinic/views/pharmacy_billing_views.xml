@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================ -->
+    <!-- pm.product                                                       -->
+    <!-- ================================================================ -->
+    <record id="view_pm_product_list" model="ir.ui.view">
+        <field name="name">pm.product.list</field>
+        <field name="model">pm.product</field>
+        <field name="arch" type="xml">
+            <list string="Pharmacy &amp; Products"
+                  decoration-danger="is_expired or qty_available == 0"
+                  decoration-warning="is_expiring_soon or is_low_stock">
+                <field name="name"/>
+                <field name="category" widget="badge"
+                       decoration-info="category == 'medicine'"
+                       decoration-warning="category == 'vaccine'"
+                       decoration-success="category == 'food'"/>
+                <field name="batch_number"/>
+                <field name="expiry_date"/>
+                <field name="qty_available"/>
+                <field name="min_stock_qty"/>
+                <field name="unit_price"/>
+                <field name="gst_rate"/>
+                <field name="is_low_stock"/>
+                <field name="is_expiring_soon"/>
+                <field name="is_expired"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_product_form" model="ir.ui.view">
+        <field name="name">pm.product.form</field>
+        <field name="model">pm.product</field>
+        <field name="arch" type="xml">
+            <form string="Pharmacy Product">
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not is_expired">
+                        <strong>Expired Batch:</strong> This batch has passed its expiry date and should not be billed.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="is_expired or not is_expiring_soon">
+                        <strong>Expiring Soon:</strong> Prioritize this batch or plan replenishment.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not is_low_stock">
+                        <strong>Low Stock Alert:</strong> Available quantity is at or below minimum stock level.
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Rabies Vaccine"/></h1>
+                    </div>
+                    <group>
+                        <group string="Product &amp; Batch">
+                            <field name="category"/>
+                            <field name="batch_number"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group string="Stock &amp; Pricing">
+                            <field name="qty_available"/>
+                            <field name="min_stock_qty"/>
+                            <field name="unit_price"/>
+                            <field name="gst_rate"/>
+                        </group>
+                    </group>
+                    <group string="Stock Alerts">
+                        <group>
+                            <field name="is_low_stock" readonly="1"/>
+                            <field name="is_expiring_soon" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="is_expired" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_product_search" model="ir.ui.view">
+        <field name="name">pm.product.search</field>
+        <field name="model">pm.product</field>
+        <field name="arch" type="xml">
+            <search string="Search Pharmacy Products">
+                <field name="name"/>
+                <field name="batch_number"/>
+                <filter name="filter_low_stock" string="Low Stock" domain="[('is_low_stock', '=', True)]"/>
+                <filter name="filter_expiring_soon" string="Expiring Soon" domain="[('is_expiring_soon', '=', True)]"/>
+                <filter name="filter_expired" string="Expired" domain="[('is_expired', '=', True)]"/>
+                <separator/>
+                <filter name="filter_vaccine" string="Vaccines" domain="[('category', '=', 'vaccine')]"/>
+                <filter name="filter_medicine" string="Medicines" domain="[('category', '=', 'medicine')]"/>
+                <filter name="filter_food" string="Pet Food" domain="[('category', '=', 'food')]"/>
+                <filter name="filter_accessory" string="Accessories" domain="[('category', '=', 'accessory')]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_expiry" string="Expiry Date" context="{'group_by': 'expiry_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pm_product" model="ir.actions.act_window">
+        <field name="name">Pharmacy Products</field>
+        <field name="res_model">pm.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pm_product_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.wellness.plan                                                 -->
+    <!-- ================================================================ -->
+    <record id="view_pm_wellness_plan_list" model="ir.ui.view">
+        <field name="name">pm.wellness.plan.list</field>
+        <field name="model">pm.wellness.plan</field>
+        <field name="arch" type="xml">
+            <list string="Wellness Plans"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state == 'expired'"
+                  decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="pet_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="price"/>
+                <field name="discount_percent"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'expired'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_wellness_plan_form" model="ir.ui.view">
+        <field name="name">pm.wellness.plan.form</field>
+        <field name="model">pm.wellness.plan</field>
+        <field name="arch" type="xml">
+            <form string="Annual Wellness Plan">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="active,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Subscriber">
+                            <field name="owner_id"/>
+                            <field name="pet_id"/>
+                        </group>
+                        <group string="Validity &amp; Benefits">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="price"/>
+                            <field name="discount_percent"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_wellness_plan_search" model="ir.ui.view">
+        <field name="name">pm.wellness.plan.search</field>
+        <field name="model">pm.wellness.plan</field>
+        <field name="arch" type="xml">
+            <search string="Search Wellness Plans">
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="pet_id"/>
+                <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pm_wellness_plan" model="ir.actions.act_window">
+        <field name="name">Wellness Plans</field>
+        <field name="res_model">pm.wellness.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pm_wellness_plan_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.bill                                                          -->
+    <!-- ================================================================ -->
+    <record id="view_pm_bill_list" model="ir.ui.view">
+        <field name="name">pm.bill.list</field>
+        <field name="model">pm.bill</field>
+        <field name="arch" type="xml">
+            <list string="GST Bills"
+                  decoration-info="state == 'confirmed'"
+                  decoration-warning="state == 'partial'"
+                  decoration-success="state == 'paid'"
+                  decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="bill_date"/>
+                <field name="owner_id"/>
+                <field name="pet_id"/>
+                <field name="medical_subtotal"/>
+                <field name="service_subtotal"/>
+                <field name="gst_total"/>
+                <field name="grand_total"/>
+                <field name="amount_paid"/>
+                <field name="balance_due"/>
+                <field name="payment_mode" widget="badge"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'confirmed'"
+                       decoration-warning="state == 'partial'"
+                       decoration-success="state == 'paid'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_form" model="ir.ui.view">
+        <field name="name">pm.bill.form</field>
+        <field name="model">pm.bill</field>
+        <field name="arch" type="xml">
+            <form string="GST Bill">
+                <header>
+                    <button name="action_confirm" string="Confirm Bill" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" string="Mark Paid" type="object"
+                            class="btn-primary" invisible="state not in ('confirmed', 'partial')"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('paid', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,partial,paid"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="PAID" bg_color="text-bg-success" invisible="state != 'paid'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Customer &amp; Pet">
+                            <field name="owner_id"/>
+                            <field name="pet_id"/>
+                            <field name="bill_date"/>
+                        </group>
+                        <group string="Payment &amp; Inventory">
+                            <field name="payment_mode"/>
+                            <field name="amount_paid"/>
+                            <field name="balance_due" readonly="1"/>
+                            <field name="stock_deducted" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bill Lines" name="lines">
+                            <field name="line_ids" readonly="state in ('paid', 'cancelled')">
+                                <list string="Bill Lines" editable="bottom">
+                                    <field name="line_type" widget="badge"
+                                           decoration-info="line_type == 'medical'"
+                                           decoration-danger="line_type == 'pharmacy'"
+                                           decoration-warning="line_type == 'grooming'"
+                                           decoration-success="line_type == 'boarding'"/>
+                                    <field name="service_id"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="discount_percent"/>
+                                    <field name="gst_rate"/>
+                                    <field name="subtotal" readonly="1"/>
+                                    <field name="gst_amount" readonly="1"/>
+                                    <field name="total" readonly="1"/>
+                                </list>
+                            </field>
+                            <group class="mt-3">
+                                <group string="Split Subtotals (Medical vs Services)">
+                                    <field name="medical_subtotal" readonly="1"/>
+                                    <field name="service_subtotal" readonly="1"/>
+                                </group>
+                                <group string="Tax &amp; Totals">
+                                    <field name="discount_total" readonly="1"/>
+                                    <field name="gst_total" readonly="1"/>
+                                    <field name="grand_total" readonly="1" class="fw-bold"/>
+                                    <field name="amount_paid" readonly="1"/>
+                                    <field name="balance_due" readonly="1" class="fw-bold"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_search" model="ir.ui.view">
+        <field name="name">pm.bill.search</field>
+        <field name="model">pm.bill</field>
+        <field name="arch" type="xml">
+            <search string="Search GST Bills">
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="pet_id"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_partial" string="Partially Paid" domain="[('state', '=', 'partial')]"/>
+                <filter name="filter_paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <filter name="filter_outstanding" string="Balance Due" domain="[('balance_due', '>', 0), ('state', '!=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_upi" string="UPI" domain="[('payment_mode', '=', 'upi')]"/>
+                <filter name="filter_card" string="Card" domain="[('payment_mode', '=', 'card')]"/>
+                <filter name="filter_cash" string="Cash" domain="[('payment_mode', '=', 'cash')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_payment_mode" string="Payment Mode" context="{'group_by': 'payment_mode'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                    <filter name="group_bill_date" string="Bill Date" context="{'group_by': 'bill_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_graph" model="ir.ui.view">
+        <field name="name">pm.bill.graph</field>
+        <field name="model">pm.bill</field>
+        <field name="arch" type="xml">
+            <graph string="Daily / Monthly Clinic Revenue" type="line">
+                <field name="bill_date" interval="day"/>
+                <field name="grand_total" type="measure"/>
+                <field name="amount_paid" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_pivot" model="ir.ui.view">
+        <field name="name">pm.bill.pivot</field>
+        <field name="model">pm.bill</field>
+        <field name="arch" type="xml">
+            <pivot string="Daily / Monthly Clinic Revenue">
+                <field name="bill_date" interval="month" type="row"/>
+                <field name="payment_mode" type="col"/>
+                <field name="medical_subtotal" type="measure"/>
+                <field name="service_subtotal" type="measure"/>
+                <field name="gst_total" type="measure"/>
+                <field name="grand_total" type="measure"/>
+                <field name="balance_due" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_pm_bill" model="ir.actions.act_window">
+        <field name="name">GST Bills</field>
+        <field name="res_model">pm.bill</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_pm_bill_search"/>
+    </record>
+
+    <record id="action_pm_clinic_revenue" model="ir.actions.act_window">
+        <field name="name">Daily / Monthly Clinic Revenue</field>
+        <field name="res_model">pm.bill</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('state', 'in', ('confirmed', 'partial', 'paid'))]</field>
+        <field name="search_view_id" ref="view_pm_bill_search"/>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- pm.bill.line (Analytics: Revenue by Service & Top Pharmacy SKUs) -->
+    <!-- ================================================================ -->
+    <record id="view_pm_bill_line_list" model="ir.ui.view">
+        <field name="name">pm.bill.line.list</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <list string="Bill Lines">
+                <field name="bill_id"/>
+                <field name="line_type" widget="badge"
+                       decoration-info="line_type == 'medical'"
+                       decoration-danger="line_type == 'pharmacy'"
+                       decoration-warning="line_type == 'grooming'"
+                       decoration-success="line_type == 'boarding'"/>
+                <field name="service_id"/>
+                <field name="product_id"/>
+                <field name="description"/>
+                <field name="quantity"/>
+                <field name="unit_price"/>
+                <field name="discount_percent"/>
+                <field name="gst_rate"/>
+                <field name="subtotal"/>
+                <field name="gst_amount"/>
+                <field name="total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_line_search" model="ir.ui.view">
+        <field name="name">pm.bill.line.search</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Bill Lines">
+                <field name="bill_id"/>
+                <field name="service_id"/>
+                <field name="product_id"/>
+                <field name="description"/>
+                <filter name="filter_medical" string="Medical" domain="[('line_type', '=', 'medical')]"/>
+                <filter name="filter_pharmacy" string="Pharmacy" domain="[('line_type', '=', 'pharmacy')]"/>
+                <filter name="filter_grooming" string="Grooming" domain="[('line_type', '=', 'grooming')]"/>
+                <filter name="filter_boarding" string="Boarding" domain="[('line_type', '=', 'boarding')]"/>
+                <filter name="filter_wellness" string="Wellness" domain="[('line_type', '=', 'wellness')]"/>
+                <group>
+                    <filter name="group_line_type" string="Line Type" context="{'group_by': 'line_type'}"/>
+                    <filter name="group_service" string="Service" context="{'group_by': 'service_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_line_service_graph" model="ir.ui.view">
+        <field name="name">pm.bill.line.service.graph</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue by Service / Line Type" type="bar">
+                <field name="line_type"/>
+                <field name="service_id"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_line_service_pivot" model="ir.ui.view">
+        <field name="name">pm.bill.line.service.pivot</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Revenue by Service / Line Type">
+                <field name="line_type" type="row"/>
+                <field name="service_id" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="subtotal" type="measure"/>
+                <field name="gst_amount" type="measure"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_line_pharmacy_graph" model="ir.ui.view">
+        <field name="name">pm.bill.line.pharmacy.graph</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <graph string="Top Selling Pharmacy Products" type="bar">
+                <field name="product_id"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_pm_bill_line_pharmacy_pivot" model="ir.ui.view">
+        <field name="name">pm.bill.line.pharmacy.pivot</field>
+        <field name="model">pm.bill.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Top Selling Pharmacy Products">
+                <field name="product_id" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="subtotal" type="measure"/>
+                <field name="gst_amount" type="measure"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_pm_revenue_by_service" model="ir.actions.act_window">
+        <field name="name">Revenue by Service / Line Type</field>
+        <field name="res_model">pm.bill.line</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="view_pm_bill_line_search"/>
+    </record>
+
+    <record id="action_pm_revenue_by_service_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_pm_bill_line_service_graph"/>
+        <field name="act_window_id" ref="action_pm_revenue_by_service"/>
+    </record>
+
+    <record id="action_pm_revenue_by_service_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_pm_bill_line_service_pivot"/>
+        <field name="act_window_id" ref="action_pm_revenue_by_service"/>
+    </record>
+
+    <record id="action_pm_revenue_by_service_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_pm_bill_line_list"/>
+        <field name="act_window_id" ref="action_pm_revenue_by_service"/>
+    </record>
+
+    <record id="action_pm_top_pharmacy_products" model="ir.actions.act_window">
+        <field name="name">Top Selling Pharmacy Products</field>
+        <field name="res_model">pm.bill.line</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('line_type', '=', 'pharmacy')]</field>
+        <field name="search_view_id" ref="view_pm_bill_line_search"/>
+    </record>
+
+    <record id="action_pm_top_pharmacy_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_pm_bill_line_pharmacy_graph"/>
+        <field name="act_window_id" ref="action_pm_top_pharmacy_products"/>
+    </record>
+
+    <record id="action_pm_top_pharmacy_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_pm_bill_line_pharmacy_pivot"/>
+        <field name="act_window_id" ref="action_pm_top_pharmacy_products"/>
+    </record>
+
+    <record id="action_pm_top_pharmacy_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_pm_bill_line_list"/>
+        <field name="act_window_id" ref="action_pm_top_pharmacy_products"/>
+    </record>
+</odoo>

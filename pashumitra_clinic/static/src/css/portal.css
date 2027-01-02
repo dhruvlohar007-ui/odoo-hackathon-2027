@@ -787,3 +787,66 @@ body:has(.pm-portal) {
     color: #ffffff !important;
     text-decoration: underline;
 }
+
+/* === PM_UI_V5: Animations & Glass Glance Effects === */
+@keyframes pmFadeUpSoft {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pmGlowDrift {
+  0%, 100% { background-position: 0% 0%, 100% 0%; }
+  50% { background-position: 18% 12%, 82% 16%; }
+}
+@keyframes pmPulseHalo {
+  0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(22,163,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+}
+.pm-portal {
+  background-size: 135% 135%, 135% 135%, 100% 100% !important;
+  animation: pmGlowDrift 14s ease-in-out infinite;
+}
+.pm-portal .card {
+  background: rgba(255,255,255,0.84) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.92) !important;
+  box-shadow: 0 12px 34px rgba(6,78,59,0.08), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+  animation: pmFadeUpSoft 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+.pm-portal .row > *:nth-child(2) .card { animation-delay: 0.08s; }
+.pm-portal .row > *:nth-child(3) .card { animation-delay: 0.16s; }
+.pm-portal .row > *:nth-child(4) .card { animation-delay: 0.24s; }
+.pm-portal .card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(15,118,110,0.30) !important;
+  box-shadow: 0 22px 46px rgba(6,78,59,0.14), 0 0 0 1px rgba(20,184,166,0.16) !important;
+}
+.pm-portal .pm-btn-primary, .pm-nav-cta {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.pm-portal .pm-btn-primary::after, .pm-nav-cta::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.42), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.pm-portal .pm-btn-primary:hover::after, .pm-nav-cta:hover::after {
+  left: 135%;
+}
+.pm-portal .badge.bg-success, .pm-portal .badge.text-bg-success {
+  animation: pmPulseHalo 2.4s infinite;
+}
+.pm-brand-badge {
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pm-brand:hover .pm-brand-badge {
+  transform: rotate(-10deg) scale(1.08);
+}

@@ -159,6 +159,19 @@ class PmVaccination(models.Model):
             if rec.date_given and rec.next_due_date and rec.next_due_date < rec.date_given:
                 raise ValidationError('Next due date cannot be before date given.')
 
+    @api.model
+    def _cron_check_vaccination_alerts(self):
+        records = self.search([])
+        records._compute_status()
+        alerts = records.filtered(lambda r: r.status in ('due_soon', 'overdue') and not r.alert_sent)
+        for rec in alerts:
+            rec.message_post(
+                body=f'Vaccination Alert ({rec.status.replace("_", " ").title()}): '
+                     f'{rec.vaccine_name} for {rec.pet_id.name} (Owner: {rec.owner_id.name}) '
+                     f'due on {rec.next_due_date}.'
+            )
+            rec.alert_sent = True
+
 
 class PmKennel(models.Model):
     _name = 'pm.kennel'
@@ -168,6 +181,19 @@ class PmKennel(models.Model):
     pet_type = fields.Selection([('dog', 'Dog'), ('cat', 'Cat')], string='For Species', required=True)
     rate_per_night = fields.Float(string='Rate / Night (INR)', default=900.0)
     active = fields.Boolean(default=True)
+
+    @api.model
+    def get_available_kennels(self, check_in, check_out, pet_type):
+        booked_ids = self.env['pm.boarding'].search([
+            ('state', '!=', 'cancelled'),
+            ('check_in', '<', check_out),
+            ('check_out', '>', check_in),
+        ]).mapped('kennel_id').ids
+        return self.search([
+            ('pet_type', '=', pet_type),
+            ('active', '=', True),
+            ('id', 'not in', booked_ids),
+        ])
 
 
 class PmBoarding(models.Model):

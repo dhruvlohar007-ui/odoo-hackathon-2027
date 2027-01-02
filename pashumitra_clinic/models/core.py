@@ -130,11 +130,22 @@ class PmPet(models.Model):
     boarding_ids = fields.One2many('pm.boarding', 'pet_id', string='Boarding Stays')
     appointment_ids = fields.One2many('pm.appointment', 'pet_id', string='Appointments')
     bill_ids = fields.One2many('pm.bill', 'pet_id', string='Bills')
+    visit_count = fields.Integer(string='Visits Count', compute='_compute_counts')
+    vaccination_count = fields.Integer(string='Vaccinations Count', compute='_compute_counts')
+    boarding_count = fields.Integer(string='Boardings Count', compute='_compute_counts')
+    bill_count = fields.Integer(string='Bills Count', compute='_compute_counts')
     health_token = fields.Char(
         string='Health Card Token',
         default=lambda self: str(uuid.uuid4()),
         copy=False,
     )
+
+    def _compute_counts(self):
+        for rec in self:
+            rec.visit_count = len(rec.visit_ids)
+            rec.vaccination_count = len(rec.vaccination_ids)
+            rec.boarding_count = len(rec.boarding_ids)
+            rec.bill_count = len(rec.bill_ids)
 
     @api.depends('birth_date')
     def _compute_age_display(self):
@@ -253,7 +264,7 @@ class PmEnquiry(models.Model):
     def action_mark_lost(self):
         self.write({'state': 'lost'})
 
-    def action_convert_to_appointment(self):
+    def _get_or_create_owner_and_pet(self):
         self.ensure_one()
         partner = self.owner_id
         if not partner:
@@ -263,7 +274,6 @@ class PmEnquiry(models.Model):
                 'email': self.email,
             })
             self.owner_id = partner
-
         pet = self.env['pm.pet'].search([
             ('owner_id', '=', partner.id),
             ('name', '=', self.pet_name or 'Pet'),
@@ -275,6 +285,11 @@ class PmEnquiry(models.Model):
                 'species': self.species or 'dog',
                 'breed': self.breed or '',
             })
+        return partner, pet
+
+    def action_convert_to_appointment(self):
+        self.ensure_one()
+        _partner, pet = self._get_or_create_owner_and_pet()
 
         service = self.service_id or self.env['pm.service'].search([], limit=1)
         role = 'groomer' if service and service.category == 'grooming' else 'vet'
@@ -304,6 +319,33 @@ class PmEnquiry(models.Model):
             'name': 'Appointment',
             'res_model': 'pm.appointment',
             'res_id': appt.id,
+            'view_mode': 'form',
+        }
+
+    def action_convert_to_boarding(self):
+        self.ensure_one()
+        _partner, pet = self._get_or_create_owner_and_pet()
+
+        check_in = self.preferred_date.date() if self.preferred_date else fields.Date.today()
+        check_out = check_in + timedelta(days=1)
+        kennels = self.env['pm.kennel'].get_available_kennels(check_in, check_out, pet.species)
+        if not kennels:
+            raise ValidationError(f'No free {pet.species} kennel available for {check_in} to {check_out}.')
+
+        boarding = self.env['pm.boarding'].create({
+            'pet_id': pet.id,
+            'kennel_id': kennels[0].id,
+            'check_in': check_in,
+            'check_out': check_out,
+            'rate_per_night': kennels[0].rate_per_night,
+            'special_diet': self.notes or '',
+        })
+        self.write({'state': 'converted', 'boarding_id': boarding.id})
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Boarding Stay',
+            'res_model': 'pm.boarding',
+            'res_id': boarding.id,
             'view_mode': 'form',
         }
 
@@ -371,7 +413,6 @@ class PmAppointment(models.Model):
             if rec.state == 'cancelled' or not rec.start_datetime or not rec.end_datetime:
                 continue
 
-            # Rule 1: Clinic hours 9:00 AM - 8:00 PM (unless emergency walk-in)
             if not rec.is_emergency:
                 local_start = fields.Datetime.context_timestamp(rec, rec.start_datetime)
                 local_end = fields.Datetime.context_timestamp(rec, rec.end_datetime)
@@ -381,7 +422,6 @@ class PmAppointment(models.Model):
                         'Tick "Emergency Walk-In" to override.'
                     )
 
-            # Rule 2: Anxious / reactive pets must be handled by a senior groomer
             if (
                 rec.staff_id.role == 'groomer'
                 and rec.pet_id.temperament in ('anxious', 'reactive')
@@ -392,7 +432,6 @@ class PmAppointment(models.Model):
                     'Only a Senior Groomer may be assigned.'
                 )
 
-            # Rule 3: Prevent double-booking of staff or room
             overlap = self.search([
                 ('id', '!=', rec.id),
                 ('state', '!=', 'cancelled'),
@@ -428,6 +467,30 @@ class PmAppointment(models.Model):
             )
             rec.reminder_sent = True
 
+    def action_create_visit(self):
+        self.ensure_one()
+        existing = self.env['pm.visit'].search([('appointment_id', '=', self.id)], limit=1)
+        if existing:
+            return {
+                'type': 'ir.actions.act_window',
+                'res_model': 'pm.visit',
+                'res_id': existing.id,
+                'view_mode': 'form',
+            }
+        visit = self.env['pm.visit'].create({
+            'pet_id': self.pet_id.id,
+            'vet_id': self.staff_id.id,
+            'appointment_id': self.id,
+            'weight_kg': self.pet_id.weight_kg,
+        })
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Medical Visit',
+            'res_model': 'pm.visit',
+            'res_id': visit.id,
+            'view_mode': 'form',
+        }
+
     def action_create_bill(self):
         self.ensure_one()
         if self.bill_id:
@@ -455,3 +518,17 @@ class PmAppointment(models.Model):
             'res_id': bill.id,
             'view_mode': 'form',
         }
+
+    @api.model
+    def _cron_send_appointment_reminders(self):
+        now = fields.Datetime.now()
+        tomorrow_start = now + timedelta(days=1)
+        tomorrow_end = now + timedelta(days=2)
+        appts = self.search([
+            ('state', '=', 'confirmed'),
+            ('reminder_sent', '=', False),
+            ('start_datetime', '>=', tomorrow_start),
+            ('start_datetime', '<', tomorrow_end),
+        ])
+        for rec in appts:
+            rec.action_send_reminder()

@@ -1,58 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <!-- ==================== STAFF (3 Vets, 4 Groomers, 1 Caretaker) ==================== -->
+    <!-- 3 Vets -->
     <record id="staff_vet_1" model="pm.staff">
-        <field name="name">Dr. Ananya Nair</field>
+        <field name="name">Dr. Meera Patel</field>
         <field name="role">vet</field>
         <field name="is_senior" eval="True"/>
-        <field name="phone">+91 98250 10001</field>
+        <field name="phone">9825011101</field>
+        <field name="email">meera@pashumitra.in</field>
     </record>
     <record id="staff_vet_2" model="pm.staff">
-        <field name="name">Dr. Rohan Mehta</field>
+        <field name="name">Dr. Rohan Shah</field>
         <field name="role">vet</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 10002</field>
+        <field name="phone">9825011102</field>
+        <field name="email">rohan@pashumitra.in</field>
     </record>
     <record id="staff_vet_3" model="pm.staff">
-        <field name="name">Dr. Priya Kulkarni</field>
+        <field name="name">Dr. Kavya Desai</field>
         <field name="role">vet</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 10003</field>
+        <field name="phone">9825011103</field>
+        <field name="email">kavya@pashumitra.in</field>
     </record>
 
+    <!-- 4 Groomers (1 Senior!) -->
     <record id="staff_groomer_1" model="pm.staff">
-        <field name="name">Sneha Joshi</field>
+        <field name="name">Vikram Joshi (Senior)</field>
         <field name="role">groomer</field>
         <field name="is_senior" eval="True"/>
-        <field name="phone">+91 98250 20001</field>
+        <field name="phone">9825022201</field>
     </record>
     <record id="staff_groomer_2" model="pm.staff">
-        <field name="name">Raj Desai</field>
+        <field name="name">Neha Rana</field>
         <field name="role">groomer</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 20002</field>
+        <field name="phone">9825022202</field>
     </record>
     <record id="staff_groomer_3" model="pm.staff">
-        <field name="name">Karan Parmar</field>
+        <field name="name">Amit Solanki</field>
         <field name="role">groomer</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 20003</field>
+        <field name="phone">9825022203</field>
     </record>
     <record id="staff_groomer_4" model="pm.staff">
-        <field name="name">Neha Solanki</field>
+        <field name="name">Pooja Trivedi</field>
         <field name="role">groomer</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 20004</field>
+        <field name="phone">9825022204</field>
     </record>
 
+    <!-- 1 Caretaker -->
     <record id="staff_caretaker_1" model="pm.staff">
-        <field name="name">Mahesh Thakor</field>
+        <field name="name">Suresh Parmar</field>
         <field name="role">caretaker</field>
-        <field name="is_senior" eval="False"/>
-        <field name="phone">+91 98250 30001</field>
+        <field name="phone">9825033301</field>
     </record>
 
-    <!-- ==================== ROOMS & BAY ==================== -->
+    <!-- 2 Consultation Rooms + 1 Grooming Bay -->
     <record id="room_consult_1" model="pm.room">
         <field name="name">Consultation Room 1</field>
         <field name="room_type">consultation</field>
@@ -61,238 +60,190 @@
         <field name="name">Consultation Room 2</field>
         <field name="room_type">consultation</field>
     </record>
-    <record id="room_groom_bay_1" model="pm.room">
+    <record id="room_groom_1" model="pm.room">
         <field name="name">Grooming Bay 1</field>
         <field name="room_type">grooming</field>
     </record>
 
-    <!-- ==================== SERVICES (5 Core Services) ==================== -->
-    <record id="service_puppy_starter" model="pm.service">
+    <!-- 5 Services (exact PDF prices!) -->
+    <record id="svc_puppy_pack" model="pm.service">
         <field name="name">Puppy Starter Pack</field>
-        <field name="service_type">medical</field>
+        <field name="code">puppy_pack</field>
+        <field name="category">medical</field>
         <field name="price">4500.0</field>
-        <field name="duration_minutes">40</field>
+        <field name="duration_minutes">20</field>
         <field name="gst_rate">12.0</field>
+        <field name="description">3 core vaccinations, deworming, 2 vet check-ups and 1 beginner bath.</field>
     </record>
-    <record id="service_full_grooming" model="pm.service">
+    <record id="svc_grooming" model="pm.service">
         <field name="name">Full Grooming Session</field>
-        <field name="service_type">grooming</field>
+        <field name="code">grooming</field>
+        <field name="category">grooming</field>
         <field name="price">1500.0</field>
         <field name="duration_minutes">60</field>
         <field name="gst_rate">18.0</field>
+        <field name="description">60-minute bath, haircut, nail trim and ear cleaning.</field>
     </record>
-    <record id="service_wellness_plan" model="pm.service">
+    <record id="svc_wellness" model="pm.service">
         <field name="name">Annual Wellness Plan</field>
-        <field name="service_type">wellness</field>
+        <field name="code">wellness</field>
+        <field name="category">medical</field>
         <field name="price">8000.0</field>
-        <field name="duration_minutes">30</field>
+        <field name="duration_minutes">20</field>
         <field name="gst_rate">18.0</field>
+        <field name="description">Unlimited general consultations, annual booster shots and 10% off pharmacy items.</field>
     </record>
-    <record id="service_pet_boarding" model="pm.service">
-        <field name="name">Pet Boarding (Per Night)</field>
-        <field name="service_type">boarding</field>
+    <record id="svc_boarding" model="pm.service">
+        <field name="name">Pet Boarding</field>
+        <field name="code">boarding</field>
+        <field name="category">boarding</field>
         <field name="price">900.0</field>
-        <field name="duration_minutes">1440</field>
+        <field name="duration_minutes">0</field>
         <field name="gst_rate">18.0</field>
+        <field name="description">Overnight kennel stay with 2 meals, walks and daily photo updates.</field>
     </record>
-    <record id="service_general_consult" model="pm.service">
-        <field name="name">General Consultation</field>
-        <field name="service_type">medical</field>
+    <record id="svc_consult" model="pm.service">
+        <field name="name">General Vet Consultation</field>
+        <field name="code">consultation</field>
+        <field name="category">medical</field>
         <field name="price">500.0</field>
         <field name="duration_minutes">20</field>
         <field name="gst_rate">12.0</field>
+        <field name="description">20-minute veterinary check-up.</field>
     </record>
 
-    <!-- ==================== KENNELS (D-01..D-08 Dog, C-01..C-04 Cat) ==================== -->
-    <record id="kennel_d01" model="pm.kennel">
-        <field name="name">D-01</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d02" model="pm.kennel">
-        <field name="name">D-02</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d03" model="pm.kennel">
-        <field name="name">D-03</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d04" model="pm.kennel">
-        <field name="name">D-04</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d05" model="pm.kennel">
-        <field name="name">D-05</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d06" model="pm.kennel">
-        <field name="name">D-06</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d07" model="pm.kennel">
-        <field name="name">D-07</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_d08" model="pm.kennel">
-        <field name="name">D-08</field>
-        <field name="species">dog</field>
-    </record>
-    <record id="kennel_c01" model="pm.kennel">
-        <field name="name">C-01</field>
-        <field name="species">cat</field>
-    </record>
-    <record id="kennel_c02" model="pm.kennel">
-        <field name="name">C-02</field>
-        <field name="species">cat</field>
-    </record>
-    <record id="kennel_c03" model="pm.kennel">
-        <field name="name">C-03</field>
-        <field name="species">cat</field>
-    </record>
-    <record id="kennel_c04" model="pm.kennel">
-        <field name="name">C-04</field>
-        <field name="species">cat</field>
-    </record>
+    <!-- 12 Boarding Kennels (8 Dogs + 4 Cats) -->
+    <record id="kennel_d01" model="pm.kennel"><field name="name">D-01</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d02" model="pm.kennel"><field name="name">D-02</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d03" model="pm.kennel"><field name="name">D-03</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d04" model="pm.kennel"><field name="name">D-04</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d05" model="pm.kennel"><field name="name">D-05</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d06" model="pm.kennel"><field name="name">D-06</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d07" model="pm.kennel"><field name="name">D-07</field><field name="pet_type">dog</field></record>
+    <record id="kennel_d08" model="pm.kennel"><field name="name">D-08</field><field name="pet_type">dog</field></record>
+    <record id="kennel_c01" model="pm.kennel"><field name="name">C-01</field><field name="pet_type">cat</field></record>
+    <record id="kennel_c02" model="pm.kennel"><field name="name">C-02</field><field name="pet_type">cat</field></record>
+    <record id="kennel_c03" model="pm.kennel"><field name="name">C-03</field><field name="pet_type">cat</field></record>
+    <record id="kennel_c04" model="pm.kennel"><field name="name">C-04</field><field name="pet_type">cat</field></record>
 
-    <!-- ==================== PRODUCTS (1 Low-Stock, 1 Expiring Soon) ==================== -->
-    <record id="product_tick_flea" model="pm.product">
-        <field name="name">Tick &amp; Flea Spot-On (Large)</field>
-        <field name="category">medicine</field>
-        <field name="batch_number">TF-2026-08</field>
-        <field name="expiry_date">2027-09-30</field>
-        <field name="qty_available">2.0</field>
-        <field name="min_stock_qty">6.0</field>
-        <field name="unit_price">650.0</field>
-        <field name="gst_rate">12.0</field>
-    </record>
-    <record id="product_rabies_vaccine" model="pm.product">
-        <field name="name">Anti-Rabies Vaccine</field>
+    <!-- Pharmacy & Pet Food (incl. 1 LOW-STOCK & 1 EXPIRING SOON!) -->
+    <record id="prod_rabies" model="pm.product">
+        <field name="name">Rabies Vaccine Dose</field>
         <field name="category">vaccine</field>
-        <field name="batch_number">RB-2026-412</field>
+        <field name="batch_number">RAB-2026-A1</field>
         <field name="expiry_date">2027-01-12</field>
-        <field name="qty_available">8.0</field>
-        <field name="min_stock_qty">4.0</field>
-        <field name="unit_price">450.0</field>
-        <field name="gst_rate">12.0</field>
+        <field name="qty_available">18</field>
+        <field name="min_stock_qty">5</field>
+        <field name="unit_price">350</field>
+        <field name="gst_rate">5</field>
     </record>
-    <record id="product_7in1_vaccine" model="pm.product">
-        <field name="name">7-in-1 Vaccine (DHPPiL)</field>
+    <record id="prod_7in1" model="pm.product">
+        <field name="name">7-in-1 Booster Vaccine</field>
         <field name="category">vaccine</field>
-        <field name="batch_number">VX-2026-881</field>
-        <field name="expiry_date">2027-08-20</field>
-        <field name="qty_available">15.0</field>
-        <field name="min_stock_qty">5.0</field>
-        <field name="unit_price">850.0</field>
-        <field name="gst_rate">12.0</field>
-    </record>
-    <record id="product_ear_cleaner" model="pm.product">
-        <field name="name">Ear Cleaner Solution 100ml</field>
-        <field name="category">medicine</field>
-        <field name="batch_number">EC-2026-302</field>
-        <field name="expiry_date">2028-03-15</field>
-        <field name="qty_available">20.0</field>
-        <field name="min_stock_qty">5.0</field>
-        <field name="unit_price">320.0</field>
-        <field name="gst_rate">12.0</field>
-    </record>
-    <record id="product_hypo_kibble" model="pm.product">
-        <field name="name">Hypoallergenic Dog Food 2kg</field>
-        <field name="category">food</field>
-        <field name="batch_number">FD-2026-119</field>
+        <field name="batch_number">DHPP-2027-B2</field>
         <field name="expiry_date">2027-11-30</field>
-        <field name="qty_available">12.0</field>
-        <field name="min_stock_qty">4.0</field>
-        <field name="unit_price">1250.0</field>
-        <field name="gst_rate">12.0</field>
+        <field name="qty_available">25</field>
+        <field name="min_stock_qty">5</field>
+        <field name="unit_price">650</field>
+        <field name="gst_rate">5</field>
     </record>
-    <record id="product_collar_leash" model="pm.product">
-        <field name="name">Padded Reflective Dog Leash</field>
-        <field name="category">accessory</field>
-        <field name="batch_number">AC-2026-044</field>
-        <field name="qty_available">10.0</field>
-        <field name="min_stock_qty">3.0</field>
-        <field name="unit_price">480.0</field>
-        <field name="gst_rate">18.0</field>
+    <record id="prod_tick_flea" model="pm.product">
+        <field name="name">Tick &amp; Flea Spot-On</field>
+        <field name="category">medicine</field>
+        <field name="batch_number">TF-2026-09</field>
+        <field name="expiry_date">2027-08-15</field>
+        <field name="qty_available">2</field>
+        <field name="min_stock_qty">6</field>
+        <field name="unit_price">480</field>
+        <field name="gst_rate">12</field>
     </record>
-
-    <!-- ==================== FAMILIES (RES.PARTNER) ==================== -->
-    <record id="partner_shah_family" model="res.partner">
-        <field name="name">Rohan &amp; Meera Shah</field>
-        <field name="phone">+91 98791 11223</field>
-        <field name="email">shah.family@example.com</field>
-        <field name="street">Navrangpura</field>
-        <field name="city">Ahmedabad</field>
+    <record id="prod_deworm" model="pm.product">
+        <field name="name">Deworming Tablet (Pack)</field>
+        <field name="category">medicine</field>
+        <field name="batch_number">DW-2027-01</field>
+        <field name="expiry_date">2028-02-01</field>
+        <field name="qty_available">40</field>
+        <field name="min_stock_qty">10</field>
+        <field name="unit_price">220</field>
+        <field name="gst_rate">12</field>
     </record>
-    <record id="partner_desai_family" model="res.partner">
-        <field name="name">Kavita Desai</field>
-        <field name="phone">+91 99044 55667</field>
-        <field name="email">kavita.desai@example.com</field>
-        <field name="street">Satellite</field>
-        <field name="city">Ahmedabad</field>
-    </record>
-    <record id="partner_patel_family" model="res.partner">
-        <field name="name">Aarav Patel</field>
-        <field name="phone">+91 98250 77889</field>
-        <field name="email">aarav.patel@example.com</field>
-        <field name="street">Vastrapur</field>
-        <field name="city">Ahmedabad</field>
+    <record id="prod_dog_food" model="pm.product">
+        <field name="name">Premium Dog Diet Food (3kg)</field>
+        <field name="category">food</field>
+        <field name="batch_number">FD-2027-11</field>
+        <field name="expiry_date">2027-10-10</field>
+        <field name="qty_available">14</field>
+        <field name="min_stock_qty">4</field>
+        <field name="unit_price">1250</field>
+        <field name="gst_rate">18</field>
     </record>
 
-    <!-- ==================== PETS ==================== -->
-    <record id="pet_luna_golden" model="pm.pet">
-        <field name="name">Luna</field>
-        <field name="owner_id" ref="partner_shah_family"/>
+    <!-- Sample Families & Pets -->
+    <record id="partner_mehta" model="res.partner">
+        <field name="name">Aarav &amp; Diya Mehta</field>
+        <field name="phone">9898012345</field>
+        <field name="email">mehta.family@example.com</field>
+        <field name="city">Ahmedabad</field>
+    </record>
+    <record id="partner_verma" model="res.partner">
+        <field name="name">Kabir Verma</field>
+        <field name="phone">9898054321</field>
+        <field name="email">kabir.verma@example.com</field>
+        <field name="city">Ahmedabad</field>
+    </record>
+    <record id="pet_bruno" model="pm.pet">
+        <field name="name">Bruno</field>
+        <field name="owner_id" ref="partner_mehta"/>
         <field name="species">dog</field>
         <field name="breed">Golden Retriever</field>
-        <field name="age_months">24</field>
-        <field name="weight">26.1</field>
+        <field name="birth_date">2024-03-10</field>
+        <field name="weight_kg">29.5</field>
         <field name="temperament">anxious</field>
-        <field name="allergies">None recorded</field>
+        <field name="allergies">Chicken protein allergy</field>
     </record>
-    <record id="pet_max_labrador" model="pm.pet">
-        <field name="name">Max</field>
-        <field name="owner_id" ref="partner_desai_family"/>
-        <field name="species">dog</field>
-        <field name="breed">Labrador Retriever</field>
-        <field name="age_months">26</field>
-        <field name="weight">31.0</field>
-        <field name="temperament">calm</field>
-        <field name="allergies">Sulfa drugs</field>
-    </record>
-    <record id="pet_milo_persian" model="pm.pet">
+    <record id="pet_milo" model="pm.pet">
         <field name="name">Milo</field>
-        <field name="owner_id" ref="partner_patel_family"/>
-        <field name="species">cat</field>
-        <field name="breed">Persian Cat</field>
-        <field name="age_months">18</field>
-        <field name="weight">4.3</field>
+        <field name="owner_id" ref="partner_verma"/>
+        <field name="species">dog</field>
+        <field name="breed">Labrador</field>
+        <field name="birth_date">2025-01-02</field>
+        <field name="weight_kg">24.0</field>
         <field name="temperament">calm</field>
-        <field name="allergies">None recorded</field>
+    </record>
+    <record id="pet_whiskers" model="pm.pet">
+        <field name="name">Whiskers</field>
+        <field name="owner_id" ref="partner_mehta"/>
+        <field name="species">cat</field>
+        <field name="breed">Persian</field>
+        <field name="birth_date">2025-06-15</field>
+        <field name="weight_kg">4.2</field>
+        <field name="temperament">calm</field>
     </record>
 
-    <!-- ==================== ACTIVE WELLNESS PLAN ==================== -->
-    <record id="wellness_plan_max" model="pm.wellness.plan">
-        <field name="owner_id" ref="partner_desai_family"/>
-        <field name="pet_id" ref="pet_max_labrador"/>
-        <field name="start_date">2026-10-01</field>
-        <field name="end_date">2027-10-01</field>
+    <!-- Active Wellness Plan for Bruno (auto 10% pharmacy discount!) -->
+    <record id="plan_bruno" model="pm.wellness.plan">
+        <field name="owner_id" ref="partner_mehta"/>
+        <field name="pet_id" ref="pet_bruno"/>
+        <field name="start_date">2027-01-01</field>
+        <field name="end_date">2027-12-31</field>
         <field name="price">8000.0</field>
         <field name="discount_percent">10.0</field>
         <field name="state">active</field>
     </record>
 
-    <!-- ==================== VACCINATIONS (1 due_soon, 1 overdue) ==================== -->
-    <record id="vaccination_luna_7in1" model="pm.vaccination">
-        <field name="pet_id" ref="pet_luna_golden"/>
-        <field name="vaccine_name">7-in-1 Booster (DHPPiL)</field>
+    <!-- Sample Vaccinations (Due Soon & Overdue!) -->
+    <record id="vac_milo_rabies" model="pm.vaccination">
+        <field name="pet_id" ref="pet_milo"/>
+        <field name="vaccine_name">Rabies Booster</field>
         <field name="date_given">2026-01-09</field>
         <field name="next_due_date">2027-01-09</field>
-        <field name="state">due_soon</field>
+        <field name="vet_id" ref="staff_vet_1"/>
     </record>
-    <record id="vaccination_max_rabies" model="pm.vaccination">
-        <field name="pet_id" ref="pet_max_labrador"/>
-        <field name="vaccine_name">Anti-Rabies Booster</field>
+    <record id="vac_bruno_7in1" model="pm.vaccination">
+        <field name="pet_id" ref="pet_bruno"/>
+        <field name="vaccine_name">7-in-1 Booster</field>
         <field name="date_given">2025-12-20</field>
         <field name="next_due_date">2026-12-20</field>
-        <field name="state">overdue</field>
+        <field name="vet_id" ref="staff_vet_2"/>
     </record>
 </odoo>

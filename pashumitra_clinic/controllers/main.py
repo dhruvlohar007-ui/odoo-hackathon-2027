@@ -597,7 +597,7 @@ class PashuMitraWebsiteController(http.Controller):
 
         # Name field
         if 'name' in e_fields:
-            vals['name'] = cleaned['name']
+            if 'owner_name' not in e_fields: vals['name'] = cleaned['name']
         elif 'contact_name' in e_fields:
             vals['contact_name'] = cleaned['name']
         if 'owner_name' in e_fields:

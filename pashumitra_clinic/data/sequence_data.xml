@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_pm_enquiry" model="ir.sequence">
+        <field name="name">PashuMitra Enquiry</field>
+        <field name="code">pm.enquiry</field>
+        <field name="prefix">ENQ/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pm_appointment" model="ir.sequence">
+        <field name="name">PashuMitra Appointment</field>
+        <field name="code">pm.appointment</field>
+        <field name="prefix">APT/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pm_visit" model="ir.sequence">
+        <field name="name">PashuMitra Visit</field>
+        <field name="code">pm.visit</field>
+        <field name="prefix">VIS/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pm_boarding" model="ir.sequence">
+        <field name="name">PashuMitra Boarding</field>
+        <field name="code">pm.boarding</field>
+        <field name="prefix">BRD/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pm_wellness_plan" model="ir.sequence">
+        <field name="name">PashuMitra Wellness Plan</field>
+        <field name="code">pm.wellness.plan</field>
+        <field name="prefix">WLP/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_pm_bill" model="ir.sequence">
+        <field name="name">PashuMitra Bill</field>
+        <field name="code">pm.bill</field>
+        <field name="prefix">INV/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

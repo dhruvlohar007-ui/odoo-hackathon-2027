@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_pashumitra" model="ir.module.category">
+        <field name="name">PashuMitra Pet Care</field>
+        <field name="description">Access rights for PashuMitra Pet Clinic, Grooming &amp; Boarding.</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="res_groups_privilege_pashumitra" model="res.groups.privilege">
+        <field name="name">PashuMitra Clinic Access</field>
+        <field name="category_id" ref="module_category_pashumitra"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_pm_staff" model="res.groups">
+        <field name="name">Front Desk / Staff</field>
+        <field name="privilege_id" ref="res_groups_privilege_pashumitra"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_pm_vet" model="res.groups">
+        <field name="name">Veterinarian</field>
+        <field name="privilege_id" ref="res_groups_privilege_pashumitra"/>
+        <field name="implied_ids" eval="[(4, ref('group_pm_staff'))]"/>
+    </record>
+
+    <record id="group_pm_manager" model="res.groups">
+        <field name="name">Clinic Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_pashumitra"/>
+        <field name="implied_ids" eval="[(4, ref('group_pm_vet'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

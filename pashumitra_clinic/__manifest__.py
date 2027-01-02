@@ -6,19 +6,15 @@
     'author': 'Team PashuMitra',
     'depends': ['base', 'mail', 'website'],
     'data': [
-        # Pankaj (uncomment after Pankaj pushes):
-        # 'security/groups.xml',
-        # 'security/ir.access.csv',
-        # 'data/sequence_data.xml',
-        # 'data/demo_data.xml',
-        # Automated Crons (Dhruv):
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'data/sequence_data.xml',
         'data/cron_data.xml',
-        # Dali:
+        'data/demo_data.xml',
         'views/core_views.xml',
         'views/medical_boarding_views.xml',
         'views/pharmacy_billing_views.xml',
         'views/menus.xml',
-        # Priyal:
         'views/portal_templates.xml',
         'reports/clinic_reports.xml',
     ],

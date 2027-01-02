@@ -247,6 +247,7 @@
         <field name="model">pm.pet</field>
         <field name="arch" type="xml">
             <form string="Pet Profile">
+                <header><button name='action_open_health_card' string='View Web Health Card' type='object' class='btn-primary'/><button name='action_print_health_card' string='Print Health Card PDF' type='object' class='btn-secondary'/></header>
                 <sheet>
                     <div class="alert alert-danger" role="alert" invisible="not allergies">
                         <strong>Allergy Alert:</strong> <field name="allergies" readonly="1" class="oe_inline"/>
@@ -472,6 +473,7 @@
                             class="btn-primary" invisible="state != 'new'"/>
                     <button name="action_convert_to_appointment" string="Convert to Appointment" type="object"
                             class="btn-primary" invisible="state in ('converted', 'lost')"/>
+                    <button name='action_convert_to_boarding' string='Convert to Boarding' type='object' class='btn-secondary'/>
                     <button name="action_mark_lost" string="Mark Lost" type="object"
                             invisible="state in ('converted', 'lost')"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,contacted,converted"/>
@@ -654,6 +656,7 @@
                             class="btn-primary" invisible="state != 'in_progress'"/>
                     <button name="action_send_reminder" string="Send Reminder" type="object"
                             invisible="state not in ('draft', 'confirmed') or reminder_sent"/>
+                    <button name='action_create_visit' string='Create Visit' type='object' class='btn-secondary'/>
                     <button name="action_create_bill" string="Create Bill" type="object"
                             invisible="state not in ('in_progress', 'done') or bill_id"/>
                     <button name="action_cancel" string="Cancel" type="object"

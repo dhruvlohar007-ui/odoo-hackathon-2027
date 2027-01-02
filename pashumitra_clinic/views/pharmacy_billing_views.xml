@@ -229,6 +229,7 @@
                             class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_mark_paid" string="Mark Paid" type="object"
                             class="btn-primary" invisible="state not in ('confirmed', 'partial')"/>
+                    <button name='action_print_gst_bill' string='Print GST Bill PDF' type='object' class='btn-secondary'/>
                     <button name="action_cancel" string="Cancel" type="object"
                             invisible="state in ('paid', 'cancelled')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,partial,paid"/>

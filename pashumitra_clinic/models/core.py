@@ -191,6 +191,14 @@ class PmPet(models.Model):
                 raise ValidationError('Birth date cannot be in the future.')
 
 
+    def action_open_health_card(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_url', 'url': f'/pashumitra/health-card/{self.health_token}', 'target': 'new'}
+
+    def action_print_health_card(self):
+        self.ensure_one()
+        return self.env.ref('pashumitra_clinic.action_report_pet_health_card').report_action(self)
+
 class PmEnquiry(models.Model):
     _name = 'pm.enquiry'
     _description = 'Pet Clinic Enquiry'

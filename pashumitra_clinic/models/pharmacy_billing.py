@@ -358,6 +358,11 @@ class PmBill(models.Model):
             bill.state = 'cancelled'
 
 
+
+    def action_print_gst_bill(self):
+        self.ensure_one()
+        return self.env.ref('pashumitra_clinic.action_report_clinic_gst_bill').report_action(self)
+
 class PmBillLine(models.Model):
     _name = 'pm.bill.line'
     _description = 'PashuMitra Bill Line'

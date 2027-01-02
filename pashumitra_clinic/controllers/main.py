@@ -497,6 +497,19 @@ class PashuMitraWebsiteController(http.Controller):
         species_raw = (post.get('species') or '').strip().lower()
         cleaned['species'] = species_raw if species_raw in ('dog', 'cat') else ''
         cleaned['notes'] = (post.get('notes') or post.get('message') or '').strip()
+        # Optional Pet Photo upload (PNG/JPG/WEBP, max 2 MB)
+        cleaned['pet_photo'] = False
+        _up = request.httprequest.files.get('pet_photo')
+        if _up and getattr(_up, 'filename', ''):
+            _raw = _up.read()
+            _ct = (_up.content_type or '').lower()
+            if _ct not in ('image/png', 'image/jpeg', 'image/jpg', 'image/webp'):
+                errors['pet_photo'] = 'Please upload a PNG, JPG, or WEBP image.'
+            elif len(_raw) > 2 * 1024 * 1024:
+                errors['pet_photo'] = 'Pet photo must be 2 MB or smaller.'
+            elif _raw:
+                import base64 as _b64
+                cleaned['pet_photo'] = _b64.b64encode(_raw).decode('ascii')
 
         # Preferred date
         date_raw = (post.get('preferred_date') or post.get('date') or '').strip()
@@ -603,6 +616,8 @@ class PashuMitraWebsiteController(http.Controller):
             vals['pet_name'] = cleaned['pet_name']
         if cleaned['pet_breed'] and 'pet_breed' in e_fields:
             vals['pet_breed'] = cleaned['pet_breed']
+        if cleaned.get('pet_photo') and 'pet_photo' in e_fields:
+            vals['pet_photo'] = cleaned['pet_photo']
 
         # Schedule fields
         date_str = cleaned['date'].strftime('%Y-%m-%d')

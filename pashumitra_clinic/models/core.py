@@ -225,6 +225,7 @@ class PmEnquiry(models.Model):
     pet_name = fields.Char(string='Pet Name')
     species = fields.Selection([('dog', 'Dog'), ('cat', 'Cat')], string='Species')
     breed = fields.Char(string='Breed')
+    pet_photo = fields.Binary(string='Pet Photo')
     service_id = fields.Many2one('pm.service', string='Interested Service')
     preferred_date = fields.Datetime(string='Preferred Date/Time')
     notes = fields.Text(string='Notes')

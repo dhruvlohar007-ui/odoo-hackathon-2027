@@ -481,7 +481,7 @@
                                 <h2 class="h4 fw-bold mb-1">Pet Parent &amp; Booking Details</h2>
                                 <p class="text-muted small mb-4">Fields marked with <span class="text-danger">*</span> are required.</p>
 
-                                <form action="/pashumitra/book" method="post" novalidate="novalidate" id="pmBookingForm">
+                                <form action="/pashumitra/book" method="post" novalidate="novalidate" id="pmBookingForm" enctype="multipart/form-data">
                                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
 
                                     <div class="row g-3">
@@ -729,6 +729,15 @@
                                         </div>
 
                                         <!-- Submit Button -->
+                                        <div class="col-12">
+                                            <div class="p-3 rounded-4 border" style="background:#f0fdfa;border-color:#99f6e4 !important;">
+                                                <label for="pm_pet_photo" class="form-label fw-semibold mb-1">Pet Photo (Optional)</label>
+                                                <input type="file" id="pm_pet_photo" name="pet_photo" accept="image/png,image/jpeg,image/webp" class="form-control" onchange="if(this.files[0]){var p=document.getElementById('pm_photo_preview');p.src=URL.createObjectURL(this.files[0]);p.style.display='block';}"/>
+                                                <div class="form-text">Upload PNG, JPG or WEBP (max 2 MB) to display on your pet profile and enquiry card.</div>
+                                                <div t-if="errors.get('pet_photo')" class="invalid-feedback d-block"><t t-out="errors['pet_photo']"/></div>
+                                                <img id="pm_photo_preview" alt="Pet photo preview" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:14px;margin-top:10px;border:2px solid #14b8a6;box-shadow:0 6px 14px rgba(15,118,110,0.18);"/>
+                                            </div>
+                                        </div>
                                         <div class="col-12 pt-2">
                                             <button type="submit" class="btn btn-lg pm-btn-primary rounded-pill w-100 fw-semibold shadow-sm">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pm-svg me-2" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Submit Booking Enquiry

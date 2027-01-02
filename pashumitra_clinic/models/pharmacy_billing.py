@@ -331,6 +331,8 @@ class PmBill(models.Model):
             if not bill.line_ids:
                 raise UserError(_('Please add at least one line item before confirming the bill.'))
             bill._deduct_stock()
+            if not bill.line_ids or bill.grand_total <= 0:
+                raise ValidationError('Please add at least one Bill Line before confirming this bill.')
             if round(bill.amount_paid, 2) >= round(bill.grand_total, 2):
                 bill.state = 'paid'
             elif bill.amount_paid > 0:

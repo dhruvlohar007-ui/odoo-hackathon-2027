@@ -478,8 +478,8 @@ class PashuMitraWebsiteController(http.Controller):
         phone_digits = re.sub(r'\D', '', phone_raw)
         if not phone_raw:
             errors['phone'] = 'Please enter your phone number.'
-        elif len(phone_digits) < 10:
-            errors['phone'] = 'Please enter a valid phone number with at least 10 digits.'
+        elif len(phone_digits) > 12 or not re.match(r'^(?:91|0)?[6-9]\d{9}$', phone_digits):
+            errors['phone'] = 'Please enter a valid 10-digit Indian mobile number (e.g. 9876543210).'
         cleaned['phone'] = phone_raw
         cleaned['phone_digits'] = phone_digits
 
@@ -594,6 +594,14 @@ class PashuMitraWebsiteController(http.Controller):
 
         # Schedule fields
         date_str = cleaned['date'].strftime('%Y-%m-%d')
+        if cleaned.get('time_slot'):
+            _m = re.match(r'^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?', cleaned['time_slot'].strip(), re.I)
+            if _m:
+                _hh, _mm, _ap = int(_m.group(1)), int(_m.group(2)), (_m.group(3) or '').upper()
+                if _ap == 'PM' and _hh < 12: _hh += 12
+                if _ap == 'AM' and _hh == 12: _hh = 0
+                from datetime import datetime as _dt, timedelta as _td
+                date_str = (_dt(cleaned['date'].year, cleaned['date'].month, cleaned['date'].day, _hh, _mm) - _td(hours=5, minutes=30)).strftime('%Y-%m-%d %H:%M:%S')
         for df in ('preferred_date', 'appointment_date', 'date', 'requested_date'):
             if df in e_fields:
                 vals[df] = date_str
@@ -866,9 +874,9 @@ class PashuMitraWebsiteController(http.Controller):
             visits.append({
                 'id': visit.id,
                 'date': v_date,
-                'reason': _get_field_value(visit, ('reason', 'chief_complaint', 'title', 'name'), default='Clinic Visit'),
+                'reason': _get_field_value(visit, ('symptoms', 'reason', 'chief_complaint', 'title', 'name'), default='Clinic Visit'),
                 'diagnosis': _get_field_value(visit, ('diagnosis', 'findings', 'summary'), default=''),
-                'treatment': _get_field_value(visit, ('treatment', 'prescription', 'notes'), default=''),
+                'treatment': _get_field_value(visit, ('treatment_notes', 'treatment', 'prescription', 'notes'), default=''),
                 'vet_name': vet.name if hasattr(vet, 'name') else str(vet),
                 'record': visit,
             })
